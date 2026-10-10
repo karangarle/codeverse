@@ -97,18 +97,10 @@ export default function InterviewsModule({ initialSearch }: InterviewsModuleProp
 
   const categoryOrder = [
     "JavaScript",
-    "JavaScript Advanced",
-    "React",
-    "React Advanced",
-    "React Architecture",
-    "React & Next.js",
+    "React.js",
     "Node & Express",
-    "Node.js Deep Dive",
-    "MongoDB",
-    "MongoDB Advanced",
-    "SQL & Databases",
-    "MERN Basics",
-    "Security",
+    "MongoDB & Databases",
+    "MERN & Security",
     "System Design & Architecture"
   ];
 
