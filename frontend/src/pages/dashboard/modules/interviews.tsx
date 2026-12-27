@@ -96,12 +96,19 @@ export default function InterviewsModule({ initialSearch }: InterviewsModuleProp
   };
 
   const categoryOrder = [
+    "MERN Stack Basics",
+    "HTML & CSS",
     "JavaScript",
+    "TypeScript",
     "React.js",
+    "Next.js",
+    "Redux & State Management",
     "Node & Express",
-    "MongoDB & Databases",
-    "MERN & Security",
-    "System Design & Architecture"
+    "REST API & GraphQL",
+    "SQL & Databases",
+    "MongoDB",
+    "Auth & Security",
+    "System Design & Performance"
   ];
 
   const rawCategories = Array.from(new Set(questions.map((q) => q.category)));

@@ -936,6 +936,69 @@ export const staticRevisions: Revision[] = [
 export const staticInterviewQuestions: InterviewQuestion[] = [
 
   {
+    "_id": "6a454d73804dde39cc65cf44",
+    "question": "What is MERN Stack and what are its components?",
+    "answer": "The MERN stack is a web development framework consisting of MongoDB, Express.js, React.js, and Node.js.\n\n- **MongoDB**: A NoSQL database that stores data in flexible, JSON-like documents.\n- **Express.js**: A fast, unopinionated web application framework for Node.js used to build APIs.\n- **React.js**: A front-end JavaScript library developed by Facebook for building user interfaces.\n- **Node.js**: A JavaScript runtime built on Chrome's V8 engine that allows for server-side execution of JavaScript code.",
+    "difficulty": "easy",
+    "category": "MERN Stack Basics"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf49",
+    "question": "Why do we use an .env file in a MERN stack application?",
+    "answer": "We use an `.env` file in a MERN stack application to securely store and manage sensitive data such as database credentials, secret keys, and API keys, as well as environment-specific configuration settings.\n\nThis prevents sensitive information from being hardcoded into the source code and accidentally uploaded to public repositories like GitHub.\n\n```env\nPORT=5000\nSECRET_KEY=MY_SUPER_SECRET_KEY\nFRONTEND_URL=http://localhost:3000\nJWT_EXPIRES_IN=1d\n```",
+    "difficulty": "easy",
+    "category": "MERN Stack Basics"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf46",
+    "question": "How do you ensure data validation in a MERN stack application?",
+    "answer": "Data validation should be ensured on both the client-side and server-side:\n\n1. **Backend (Express.js)**: Using libraries like `Joi`, `express-validator`, or `Zod` to validate incoming request bodies before saving to the database. Mongoose schemas also provide built-in validation.\n2. **Frontend (React.js)**: Using form validation libraries like `Formik` combined with `Yup`, or `React Hook Form` to give immediate feedback to the user before they submit the form.\n\n```javascript\n// Frontend Validation Example using Formik & Yup\nconst formik = useFormik({\n  initialValues: { contact: '' },\n  validationSchema: Yup.object().shape({\n    contact: Yup.number().required('Contact is required')\n  }),\n  onSubmit: (values) => console.log(values)\n});\n```",
+    "difficulty": "medium",
+    "category": "MERN Stack Basics"
+  },
+  {
+    "_id": "6a454d73804dde39cc61000",
+    "question": "What is Semantic HTML and why does it matter?",
+    "answer": "Semantic HTML uses tags that convey the meaning of the content inside them (e.g. `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>`) rather than generic `<div>` or `<span>` containers.\n\n**Why it matters:**\n1. **SEO**: Search engines better understand page structure and weight key content.\n2. **Accessibility (a11y)**: Screen readers use semantic tags to navigate the page for visually impaired users.\n3. **Maintainability**: Makes code much easier for teams to read and maintain.",
+    "difficulty": "easy",
+    "category": "HTML & CSS"
+  },
+  {
+    "_id": "6a454d73804dde39cc61001",
+    "question": "Explain the CSS Box Model and box-sizing property.",
+    "answer": "Every element rendered in CSS is treated as a rectangular box consisting of 4 parts:\n\n1. **Content**: The text/image content inside.\n2. **Padding**: Transparent area around the content.\n3. **Border**: Border line surrounding the padding.\n4. **Margin**: Transparent space outside the border separating neighboring elements.\n\n**`box-sizing` property:**\n- `content-box` (default): Width = content width ONLY. Adding padding/border increases element total rendered size.\n- `border-box` (recommended): Total width = content + padding + border. Padding and border are included *inside* the defined width.",
+    "difficulty": "easy",
+    "category": "HTML & CSS"
+  },
+  {
+    "_id": "6a454d73804dde39cc61002",
+    "question": "What is the difference between Flexbox and CSS Grid?",
+    "answer": "- **Flexbox (1-Dimensional)**: Designed for laying out items in a single direction (either row OR column). Ideal for navigation bars, button groups, and aligning components.\n- **CSS Grid (2-Dimensional)**: Designed for multi-row AND multi-column layouts simultaneously. Ideal for overall page structures, card grids, and dashboard layouts.\n\n```css\n/* Flexbox example */\n.flex-container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\n/* Grid example */\n.grid-container {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 1.5rem;\n}\n```",
+    "difficulty": "easy",
+    "category": "HTML & CSS"
+  },
+  {
+    "_id": "6a454d73804dde39cc61003",
+    "question": "Explain CSS Specificity and how browser determines which styles win.",
+    "answer": "CSS Specificity is the score system browsers use to decide which style rules apply to an element when multiple rules conflict.\n\n**Specificity Hierarchy (from highest to lowest):**\n1. **Inline Styles** (`style=\"color: red\"`) -> (1, 0, 0, 0)\n2. **IDs** (`#header`) -> (0, 1, 0, 0)\n3. **Classes, Pseudo-classes, Attributes** (`.btn`, `:hover`, `[type=\"text\"]`) -> (0, 0, 1, 0)\n4. **Elements & Pseudo-elements** (`div`, `p`, `::before`) -> (0, 0, 0, 1)\n\n`!important` overrides normal specificity rules, but should be used sparingly as it makes debugging difficult.",
+    "difficulty": "medium",
+    "category": "HTML & CSS"
+  },
+  {
+    "_id": "6a454d73804dde39cc61004",
+    "question": "Explain CSS Position values: static, relative, absolute, fixed, and sticky.",
+    "answer": "- **`static`** (default): Normal document flow.\n- **`relative`**: Positioned relative to its normal position without pulling it out of document flow.\n- **`absolute`**: Pulled out of document flow, positioned relative to its nearest *positioned ancestor* (non-static parent).\n- **`fixed`**: Pulled out of document flow, positioned relative to the viewport window (remains visible when scrolling).\n- **`sticky`**: Toggles between `relative` and `fixed` depending on user scroll position.",
+    "difficulty": "medium",
+    "category": "HTML & CSS"
+  },
+  {
+    "_id": "6a454d73804dde39cc61005",
+    "question": "What is the difference between em, rem, %, and vw/vh units in CSS?",
+    "answer": "- **`em`**: Relative to the font-size of its *parent* element (causes compound scaling issues if nested).\n- **`rem`**: Relative to the font-size of the *root* `<html>` element (default 16px). Preferred for typography & spacing consistency.\n- **`%`**: Relative to the parent container's dimension.\n- **`vw / vh`**: 1vw = 1% of total viewport width; 1vh = 1% of total viewport height.",
+    "difficulty": "medium",
+    "category": "HTML & CSS"
+  },
+  {
     "_id": "6a454d73804dde39cc65cf89",
     "question": "What is JavaScript?",
     "answer": "JavaScript is a high-level, dynamic, interpreted, and multi-paradigm programming language. It is the core technology of the World Wide Web, allowing developers to create interactive, dynamic web pages and complex server-side applications (using Node.js).\n\n- **For Freshers**: Think of JavaScript as the 'verbs' or actions of a webpage (HTML is the structure, CSS is the style, JS is the behavior).\n- **For Experienced**: It is a single-threaded, non-blocking, event-driven runtime environment that supports OOP, functional, and imperative programming styles.",
@@ -995,6 +1058,13 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "_id": "6a454d73804dde39cc65cf9d",
     "question": "What is the difference between standard functions and arrow functions?",
     "answer": "There are four critical differences:\n\n1. **`this` Binding**: Standard functions have dynamically bound `this` depending on how they are called. Arrow functions bind `this` lexically to the surrounding outer context.\n2. **`arguments` Object**: Arrow functions do not have their own `arguments` binding. You must use rest parameters `...args` instead.\n3. **Constructor Usage**: Standard functions can be instantiated using `new`. Arrow functions cannot be used as constructors and throw an error.\n4. **Hoisting**: Standard function declarations are hoisted. Arrow functions (being variable assignments) are not hoisted and follow let/const TDZ rules.",
+    "difficulty": "medium",
+    "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61011",
+    "question": "How does 'this' keyword work in JavaScript? Contrast Arrow Functions vs Normal Functions.",
+    "answer": "The `this` keyword refers to the object executing the current function.\n\n- **Normal Functions**: Dynamic binding. `this` depends on *how* the function was called (e.g. called as object method, standalone, or constructor).\n- **Arrow Functions**: Lexical binding. Arrow functions do NOT have their own `this`. They inherit `this` from the enclosing lexical scope at creation time.\n\n```javascript\nconst obj = {\n  name: 'CodeVerse',\n  regularFunc: function() { console.log(this.name); }, // 'CodeVerse'\n  arrowFunc: () => { console.log(this.name); } // undefined (inherits global/window)\n};\n```",
     "difficulty": "medium",
     "category": "JavaScript"
   },
@@ -1069,23 +1139,16 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "category": "JavaScript"
   },
   {
-    "_id": "6a454d73804dde39cc65cf9f",
-    "question": "How do you capitalize the first letter of each word in a string (e.g., 'raj kapur' -> 'Raj Kapur')?",
-    "answer": "We split the string into an array of words, capitalize the first letter of each, and join them back:\n\n```javascript\nfunction capitalizeWords(str) {\n  return str\n    .split(' ')\n    .map(word => word.charAt(0).toUpperCase() + word.slice(1))\n    .join(' ');\n}\nconsole.log(capitalizeWords('raj kapur')); // Output: 'Raj Kapur'\n```",
-    "difficulty": "easy",
+    "_id": "6a454d73804dde39cc61012",
+    "question": "Explain Prototype and Prototypal Inheritance in JavaScript.",
+    "answer": "In JavaScript, objects inherit properties and methods from other objects via the **Prototype Chain**.\n\n- Every JavaScript object has an internal `[[Prototype]]` property (accessible via `Object.getPrototypeOf(obj)` or `__proto__`).\n- When accessing a property on an object, JS first checks the object itself. If not found, it searches up the prototype chain until it reaches `Object.prototype`, and finally `null`.\n\n```javascript\nfunction Person(name) {\n  this.name = name;\n}\nPerson.prototype.greet = function() {\n  return `Hello, I am ${this.name}`;\n};\n\nconst john = new Person('John');\nconsole.log(john.greet()); // Inherited from Person.prototype!\n```",
+    "difficulty": "hard",
     "category": "JavaScript"
   },
   {
-    "_id": "6a454d73804dde39cc65cf9e",
-    "question": "How do you remove duplicates from an array without using any built-in functions?",
-    "answer": "We can use an object to track unique elements or use nested loops manually:\n\n```javascript\nfunction removeDuplicates(arr) {\n  const seen = {};\n  const result = [];\n  for (let i = 0; i < arr.length; i++) {\n    if (!seen[arr[i]]) {\n      result.push(arr[i]);\n      seen[arr[i]] = true;\n    }\n  }\n  return result;\n}\nconsole.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5])); // [1, 2, 3, 4, 5]\n```",
-    "difficulty": "medium",
-    "category": "JavaScript"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf9c",
-    "question": "How do you count the frequency of elements in an array using reduce?",
-    "answer": "Here is the implementation of an element frequency counter using `Array.prototype.reduce`:\n\n```javascript\nconst countFrequency = arr =>\n  arr.reduce((acc, curr) => {\n    acc[curr] = (acc[curr] || 0) + 1;\n    return acc;\n  }, {});\n\nconsole.log(countFrequency(['apple', 'banana', 'apple', 'orange', 'banana', 'apple']));\n// Output: { apple: 3, banana: 2, orange: 1 }\n```",
+    "_id": "6a454d73804dde39cc61014",
+    "question": "Explain call, apply, and bind methods in JavaScript.",
+    "answer": "All three methods are used to set the explicit `this` context when invoking functions:\n\n- **`call(thisArg, arg1, arg2)`**: Invokes the function immediately with explicit `this` and arguments passed individually.\n- **`apply(thisArg, [arg1, arg2])`**: Invokes the function immediately with explicit `this` and arguments passed as an array.\n- **`bind(thisArg, arg1, arg2)`**: Does NOT execute immediately. Returns a *new bound function* with explicit `this` pre-set for later execution.\n\n```javascript\nfunction showInfo(city, country) {\n  console.log(`${this.name} live in ${city}, ${country}`);\n}\nconst user = { name: 'Alex' };\n\nshowInfo.call(user, 'Mumbai', 'India');\nshowInfo.apply(user, ['Mumbai', 'India']);\nconst bound = showInfo.bind(user, 'Mumbai', 'India');\nbound();\n```",
     "difficulty": "medium",
     "category": "JavaScript"
   },
@@ -1107,6 +1170,27 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "_id": "6a454d73804dde39cc65cf87",
     "question": "Sort the array [40, 50, 70, 90, 10] in descending order without using the .sort() method.",
     "answer": "We can implement a basic sorting algorithm, such as Bubble Sort, to sort the array manually.\n\n```javascript\nfunction sortDescending(arr) {\n  for (let i = 0; i < arr.length; i++) {\n    for (let j = 0; j < arr.length - 1 - i; j++) {\n      // If the current element is smaller than the next, swap them\n      if (arr[j] < arr[j + 1]) {\n        let temp = arr[j];\n        arr[j] = arr[j + 1];\n        arr[j + 1] = temp;\n      }\n    }\n  }\n  return arr;\n}\n\nconst nums = [40, 50, 70, 90, 10];\nconsole.log(sortDescending(nums)); // [90, 70, 50, 40, 10]\n```",
+    "difficulty": "medium",
+    "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf9f",
+    "question": "How do you capitalize the first letter of each word in a string (e.g., 'raj kapur' -> 'Raj Kapur')?",
+    "answer": "We split the string into an array of words, capitalize the first letter of each, and join them back:\n\n```javascript\nfunction capitalizeWords(str) {\n  return str\n    .split(' ')\n    .map(word => word.charAt(0).toUpperCase() + word.slice(1))\n    .join(' ');\n}\nconsole.log(capitalizeWords('raj kapur')); // Output: 'Raj Kapur'\n```",
+    "difficulty": "easy",
+    "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf9e",
+    "question": "How do you remove duplicates from an array without using any built-in functions?",
+    "answer": "We can use an object to track unique elements or use nested loops manually:\n\n```javascript\nfunction removeDuplicates(arr) {\n  const seen = {};\n  const result = [];\n  for (let i = 0; i < arr.length; i++) {\n    if (!seen[arr[i]]) {\n      result.push(arr[i]);\n      seen[arr[i]] = true;\n    }\n  }\n  return result;\n}\nconsole.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5])); // [1, 2, 3, 4, 5]\n```",
+    "difficulty": "medium",
+    "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf9c",
+    "question": "How do you count the frequency of elements in an array using reduce?",
+    "answer": "Here is the implementation of an element frequency counter using `Array.prototype.reduce`:\n\n```javascript\nconst countFrequency = arr =>\n  arr.reduce((acc, curr) => {\n    acc[curr] = (acc[curr] || 0) + 1;\n    return acc;\n  }, {});\n\nconsole.log(countFrequency(['apple', 'banana', 'apple', 'orange', 'banana', 'apple']));\n// Output: { apple: 3, banana: 2, orange: 1 }\n```",
     "difficulty": "medium",
     "category": "JavaScript"
   },
@@ -1209,6 +1293,27 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "category": "JavaScript"
   },
   {
+    "_id": "6a454d73804dde39cc61013",
+    "question": "Explain Promise.all vs Promise.allSettled vs Promise.race vs Promise.any.",
+    "answer": "These static methods execute multiple Promises concurrently:\n\n1. **`Promise.all`**: Resolves when ALL promises resolve. Fails instantly (rejects) if *any single* promise rejects.\n2. **`Promise.allSettled`**: Waits for ALL promises to complete, regardless of whether they fulfilled or rejected. Returns array of status objects.\n3. **`Promise.race`**: Returns the result of the *first* promise that settles (fulfills or rejects).\n4. **`Promise.any`**: Returns the result of the *first* promise that successfully fulfills. Ignores rejections unless ALL reject.",
+    "difficulty": "hard",
+    "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61015",
+    "question": "What are ES6 Modules and how are they different from CommonJS?",
+    "answer": "- **CommonJS (`require` / `module.exports`)**:\n  - Used natively in Node.js traditionally.\n  - Synchronous loading.\n  - Dynamic loading allowed anywhere inside functions/conditionals.\n- **ES6 Modules (`import` / `export`)**:\n  - Standard in modern JS & Browsers.\n  - Asynchronous / static tree-shaking support.\n  - Imports are hoisted to the top and static (analyzed at build time).\n\n| Feature | CommonJS | ES6 Modules |\n|---|---|---|\n| **Syntax** | `require()`, `module.exports` | `import`, `export` |\n| **Loading** | Synchronous (at runtime) | Asynchronous (static analysis) |\n| **Tree Shaking** | Difficult | Supported natively |",
+    "difficulty": "medium",
+    "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61016",
+    "question": "Explain localStorage vs sessionStorage vs cookies.",
+    "answer": "| Feature | localStorage | sessionStorage | Cookies |\n|---|---|---|---|\n| **Capacity** | ~5MB - 10MB | ~5MB | ~4KB |\n| **Expiration** | Persistent until manually cleared | Cleared when browser tab closes | Expiration set by server/JS |\n| **Server Access** | Client-only (never sent to server) | Client-only | Sent with every HTTP request header |\n| **HttpOnly Flag** | No | No | Yes (prevents XSS access) |",
+    "difficulty": "easy",
+    "category": "JavaScript"
+  },
+  {
     "_id": "6a454d73804dde39cc65cfbd",
     "question": "What is a Polyfill? How do you write a custom polyfill for the JavaScript `Array.prototype.map` function?",
     "answer": "A **polyfill** is a piece of code (typically JavaScript on the web) used to provide modern functionality on older browsers that do not natively support it.\n\nWriting custom polyfills is a common interview technique to test your core understanding of JavaScript prototypes, contextual binding (`this`), and array iteration.\n\n### Designing the Polyfill for `.map()`\nThe standard `.map(callback, thisArg)` method:\n1. Takes a callback function and an optional context argument (`thisArg`).\n2. Iterates over the original array.\n3. Executes the callback on each element, passing: `element`, `index`, and `originalArray`.\n4. Returns a *new* array containing the results of the callback.\n\n```javascript\n// Check if the method already exists to avoid overriding it\nif (!Array.prototype.myMap) {\n  Array.prototype.myMap = function(callback, thisArg) {\n    // 'this' refers to the array on which myMap was called\n    if (this == null) {\n      throw new TypeError('Array.prototype.myMap called on null or undefined');\n    }\n    if (typeof callback !== 'function') {\n      throw new TypeError(callback + ' is not a function');\n    }\n\n    const result = [];\n    const array = Object(this);\n    const length = array.length >>> 0; // Convert to unsigned 32-bit integer\n\n    for (let i = 0; i < length; i++) {\n      if (i in array) {\n        // Execute callback with bound context if provided\n        const mappedValue = callback.call(thisArg, array[i], i, array);\n        result.push(mappedValue); \n      }\n    }\n\n    return result;\n  };\n}\n\n// Usage Demonstration:\nconst numbers = [1, 2, 3];\nconst doubled = numbers.myMap(x => x * 2);\nconsole.log(doubled); // -> [2, 4, 6]\n```",
@@ -1221,6 +1326,41 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "answer": "The **Critical Rendering Path** refers to the sequence of steps the browser takes to convert HTML, CSS, and JavaScript code into visible pixels on the screen.\n\n### The Steps of CRP:\n1. **DOM (Document Object Model)**: The browser parses HTML and constructs the DOM tree.\n2. **CSSOM (CSS Object Model)**: The browser parses CSS stylesheet rules and builds the CSSOM tree.\n3. **Render Tree**: Combines DOM and CSSOM to create a layout tree containing only the elements that are visible on the screen (elements with `display: none` are excluded).\n4. **Layout (Reflow)**: Calculates the exact geometry (width, height, position) of each element relative to the viewport.\n5. **Paint**: Fills in the actual colors, text fonts, borders, and shadows into drawing layers.\n6. **Composite**: Combines the layers in correct order (Z-index) to draw the final page.\n\n### How to Optimize CRP:\n- **Reduce Resource Sizes**: Minify, compress (Gzip/Brotli), and optimize images.\n- **Eliminate Render-Blocking CSS**: Inline critical styles, defer non-critical CSS.\n- **Eliminate Parser-Blocking JavaScript**: Use `async` or `defer` attributes on script tags to prevent HTML parsing interruptions.\n- **Pre-connect / Pre-load**: Use `<link rel=\"preload\">` to fetch key resources (fonts, critical scripts) early.",
     "difficulty": "hard",
     "category": "JavaScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61006",
+    "question": "What is the difference between interface and type in TypeScript?",
+    "answer": "Both `interface` and `type` construct shape definitions in TypeScript, but have key distinctions:\n\n1. **Interfaces**:\n   - Designed for object shapes.\n   - Support **Declaration Merging** (multiple interfaces with same name merge automatically).\n   - Extended using `extends` keyword.\n2. **Type Aliases**:\n   - Can define primitives, unions, tuples, and object types (`type Role = 'admin' | 'user'`).\n   - Combine using intersection `&` operator.\n   - Cannot perform declaration merging.\n\n```typescript\n// Interface\ninterface User { name: string; }\ninterface User { age: number; } // Merged!\n\n// Type\ntype Admin = User & { permissions: string[] };\n```",
+    "difficulty": "easy",
+    "category": "TypeScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61007",
+    "question": "Explain the difference between any, unknown, and never in TypeScript.",
+    "answer": "- **`any`**: Disables type checking completely. You can perform any action or property access on an `any` variable, bypassing compiler safety.\n- **`unknown`**: A type-safe counterpart of `any`. Represents any value, but TypeScript forces you to perform type checks / narrowing before operating on it.\n- **`never`**: Represents values that *never occur*. Used as return type for functions that throw errors endlessly or never finish execution (infinite loops), or exhaustive switch checks.",
+    "difficulty": "medium",
+    "category": "TypeScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61008",
+    "question": "What are Generics in TypeScript? Give a practical code example.",
+    "answer": "Generics allow you to create reusable code components that work across a variety of types rather than a single one, while preserving strict type safety.\n\n```typescript\n// Generic API Response Wrapper\ninterface ApiResponse<T> {\n  status: number;\n  message: string;\n  data: T;\n}\n\ninterface UserProfile {\n  id: string;\n  email: string;\n}\n\nconst response: ApiResponse<UserProfile> = {\n  status: 200,\n  message: \"Success\",\n  data: { id: \"u123\", email: \"dev@codeverse.com\" }\n};\n```",
+    "difficulty": "medium",
+    "category": "TypeScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61009",
+    "question": "Explain TypeScript Utility Types: Partial, Pick, Omit, and Record.",
+    "answer": "- **`Partial<T>`**: Makes all properties in type `T` optional.\n- **`Pick<T, K>`**: Constructs a type by picking specific keys `K` from `T`.\n- **`Omit<T, K>`**: Constructs a type by picking all properties from `T` and then removing keys `K`.\n- **`Record<K, T>`**: Constructs an object type whose property keys are `K` and values are `T`.\n\n```typescript\ninterface User { id: string; name: string; email: string; role: string; }\n\ntype UpdateUser = Partial<User>; // All optional\ntype UserPreview = Pick<User, 'id' | 'name'>;\ntype SafeUser = Omit<User, 'role'>;\ntype RolesMap = Record<string, User>; // { [key: string]: User }\n```",
+    "difficulty": "medium",
+    "category": "TypeScript"
+  },
+  {
+    "_id": "6a454d73804dde39cc61010",
+    "question": "What is Union vs Intersection types and Type Narrowing in TypeScript?",
+    "answer": "- **Union Type (`|`)**: Variable can be one of several types (`number | string`).\n- **Intersection Type (`&`)**: Combines multiple types into one, requiring all properties.\n- **Type Narrowing**: Process of refining a broad type into a specific type using type guards (`typeof`, `instanceof`, `in` operator, or custom type guard functions).\n\n```typescript\nfunction processInput(val: string | number) {\n  if (typeof val === 'string') {\n    console.log(val.toUpperCase()); // Narrowed to string\n  } else {\n    console.log(val.toFixed(2)); // Narrowed to number\n  }\n}\n```",
+    "difficulty": "hard",
+    "category": "TypeScript"
   },
   {
     "_id": "6a454d73804dde39cc65cfa4",
@@ -1272,6 +1412,13 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "category": "React.js"
   },
   {
+    "_id": "6a454d73804dde39cc65cf53",
+    "question": "What is the difference between props and state in React?",
+    "answer": "**Props (Properties)** are used to pass data from a parent component down to a child component. They are **read-only** (immutable), meaning the child component cannot modify the props it receives.\n\n**State** is used to store and manage data *within* a single component. State is local to that specific component. When state is updated (using a setter like `setCount`), the component automatically re-renders to reflect the new data.\n\nIn short: Props get passed down like instructions from a boss. State is a component's own personal memory.",
+    "difficulty": "easy",
+    "category": "React.js"
+  },
+  {
     "_id": "6a454d73804dde39cc65cfa7",
     "question": "What are controlled and uncontrolled components?",
     "answer": "- **Controlled Component**: A component where form data is handled by the React state. The state acts as the single source of truth.\n- **Uncontrolled Component**: A component where form data is handled by the DOM itself. We use **`useRef`** to query values from DOM nodes directly.",
@@ -1307,30 +1454,30 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "category": "React.js"
   },
   {
-    "_id": "6a454d73804dde39cc65cf47",
-    "question": "What are the core principles of Redux?",
-    "answer": "There are three core principles of Redux:\n\n1. **Single Source of Truth**: The state of your whole application is stored in an object tree within a single store.\n2. **State is Read-Only**: The only way to change the state is to emit an action (an object describing what happened).\n3. **Changes are Made with Pure Functions**: To specify how the state tree is transformed by actions, you write pure reducers.",
-    "difficulty": "medium",
-    "category": "React.js"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf4c",
-    "question": "What is useSelector hook and why we use it?",
-    "answer": "The `useSelector` hook is a function provided by the `react-redux` library that allows us to extract data from the Redux store state.\n\nIt replaces the older `mapStateToProps` function used in class components. It automatically subscribes the functional component to the Redux store, meaning the component will re-render any time the specific piece of state it is selecting gets updated.\n\n```javascript\nimport { useSelector } from 'react-redux';\n\nfunction UserProfile() {\n  // Extracts just the 'user' object from the global Redux state\n  const user = useSelector((state) => state.auth.user);\n  return <div>{user.name}</div>;\n}\n```",
-    "difficulty": "medium",
-    "category": "React.js"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf60",
-    "question": "What is the difference between useDispatch() and useSelector()?",
-    "answer": "`useDispatch` and `useSelector` are the two primary hooks provided by React-Redux.\n\n- **useDispatch()**: Returns the `dispatch` function from the Redux store. It is used to *send* actions to the store to trigger state changes. (e.g., `dispatch({ type: 'INCREMENT' })`)\n- **useSelector()**: Allows you to *read* and extract data from the Redux store state. It subscribes the component to that specific piece of state, triggering a re-render if it changes.",
-    "difficulty": "medium",
-    "category": "React.js"
-  },
-  {
     "_id": "6a454d73804dde39cc65cfab",
     "question": "Difference between pure components (class-based) and React.memo?",
     "answer": "- **`React.PureComponent`**: A base class for React class components that performs a shallow comparison of props and state before rendering.\n- **`React.memo`**: A higher-order component for **functional components** that also does a shallow comparison of props, skipping re-renders if props match.",
+    "difficulty": "medium",
+    "category": "React.js"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf5f",
+    "question": "What are the lifecycle methods of React class components?",
+    "answer": "Before React Hooks, Class components relied heavily on lifecycle methods to execute code at specific points in time. The main ones are:\n\n1. **componentDidMount()**: Runs once right after the component is rendered to the screen (perfect for API calls).\n2. **componentDidUpdate()**: Runs after the component re-renders due to a state or prop change.\n3. **componentWillUnmount()**: Runs right before the component is removed from the screen (used for cleanup, like canceling timers).\n\n*(Note: Modern functional components achieve all of this using the `useEffect` hook.)*",
+    "difficulty": "medium",
+    "category": "React.js"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf51",
+    "question": "How would you delay an API call until a component is mounted?",
+    "answer": "In modern React (using Functional Components), we use the `useEffect` hook to achieve this.\n\nBy passing an empty dependency array `[]` as the second argument to `useEffect`, we tell React to run the inner function (the API call) only *once*, immediately after the component is rendered to the screen. \n\nThis mimics the behavior of `componentDidMount` in older Class components.\n\n```javascript\nimport React, { useEffect } from 'react';\n\nconst MyFunctionalComponent = () => {\n  useEffect(() => {\n    // API call goes here. It runs only once after mount.\n    fetchData();\n  }, []);\n\n  return <div>Hello</div>;\n}\n```",
+    "difficulty": "medium",
+    "category": "React.js"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf5e",
+    "question": "Why can't browsers read JSX?",
+    "answer": "Browsers have built-in JavaScript engines (like Chrome's V8) that only understand standard JavaScript syntax. JSX is NOT standard JavaScript; it is a custom syntax extension created by the React team.\n\nTo enable a browser to understand your React code, the JSX files must first be transformed into standard JavaScript objects (specifically `React.createElement()` calls). This process is known as **transpilation**, and it is typically handled automatically by tools like **Babel** before the code reaches the browser.",
     "difficulty": "medium",
     "category": "React.js"
   },
@@ -1360,27 +1507,6 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "question": "What is a Higher-Order Component (HOC)?",
     "answer": "A Higher-Order Component (HOC) is an advanced React pattern for reusing component logic. \n\nAn HOC is a function that takes a component and returns a *new*, enhanced component. It's essentially the decorator pattern applied to React components. Common use cases include checking authentication before rendering a page.\n\n```jsx\n// HOC that checks if user is authenticated\nfunction withAuth(WrappedComponent) {\n  return function(props) {\n    const isAuthenticated = checkAuth();\n    if (!isAuthenticated) return <Login />;\n    return <WrappedComponent {...props} />;\n  };\n}\n\nexport default withAuth(Dashboard);\n```",
     "difficulty": "medium",
-    "category": "React.js"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cfbe",
-    "question": "What is Zustand and how does it compare to Redux Toolkit for state management in React?",
-    "answer": "**Zustand** is a lightweight, fast, and simple state management library based on simplified flux principles. It is often preferred over Redux Toolkit for small-to-medium apps due to its zero-boilerplate setup.\n\n### 1. Zustand\n- **Boilerplate**: Extremely low. You define a store hook in a single function call.\n- **Usage**: No `<Provider>` wrapper required at the root level of your app. You just import the custom hook and use it directly.\n- **Rendering**: Only re-renders components that select specific slices of state.\n- **Simplicity**: No complex reducers, action types, or slice configurations.\n\n### 2. Redux Toolkit (RTK)\n- **Boilerplate**: Moderate-to-high. Requires creating slices, configureStore, and wrapping the app in a `<Provider>`.\n- **Developer Tooling**: Unmatched. Supports Redux DevTools (time-travel debugging), middlewares, and standard integration structures.\n- **Scalability**: Excellent for enterprise apps with complex state dependencies and side-effects.\n\n```javascript\n// Zustand Store Example\nimport { create } from 'zustand';\n\nconst useCounterStore = create((set) => ({ \n  count: 0,\n  increment: () => set((state) => ({ count: state.count + 1 })),\n  reset: () => set({ count: 0 })\n}));\n\n// React Component Usage:\nfunction Counter() {\n  const { count, increment } = useCounterStore();\n  return <button onClick={increment}>Count: {count}</button>;\n}\n```",
-    "difficulty": "medium",
-    "category": "React.js"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cfbc",
-    "question": "What is the difference between the Next.js App Router and Pages Router? Which one is preferred?",
-    "answer": "Next.js offers two routing systems: the traditional **Pages Router** and the modern **App Router** (introduced in Next.js 13).\n\n### 1. Pages Router (`/pages` directory)\n- **Routing**: Every file inside `/pages` automatically becomes a route (e.g., `pages/about.js` -> `/about`).\n- **Data Fetching**: Relies on page-level functions like `getServerSideProps` (SSR), `getStaticProps` (SSG), and `getStaticPaths`.\n- **Component Type**: All components are rendered on the client-side by default (traditional React components).\n\n### 2. App Router (`/app` directory - Recommended)\n- **Routing**: Folder-based routing where folders define paths and `page.js` files render the UI (e.g., `app/about/page.js` -> `/about`). Supports advanced layout nesting.\n- **React Server Components (RSC)**: Components are Server Components by default. They run on the server and send pre-rendered HTML to the client, reducing JS bundle sizes. To use client-side logic (state, hooks, event listeners), you add `'use client'` at the top of the file.\n- **Data Fetching**: Simplified using standard asynchronous `fetch()` calls directly inside Server Components without special functions.\n\n| Feature | Pages Router | App Router |\n|---|---|---|\n| **Routing Schema** | File-based (`pages/about.js`) | Folder-based (`app/about/page.js`) |\n| **Default Components** | Client Components | Server Components (RSC) |\n| **Layouts** | Custom layout wrappers | Native nested layouts (`layout.js`) |\n| **Data Fetching** | `getStaticProps`, `getServerSideProps` | Asynchronous `async/await fetch()` |",
-    "difficulty": "medium",
-    "category": "React.js"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf7d",
-    "question": "What is the difference between SSR, CSR, and SSG in Next.js?",
-    "answer": "These are three different rendering strategies:\n\n1. **CSR (Client-Side Rendering)**: Traditional React. The browser downloads a bare HTML file and a massive JS bundle, then renders the UI entirely in the browser. Slow initial load, bad for SEO.\n2. **SSR (Server-Side Rendering)**: Next.js generates the HTML on the server *on every single request*. Great for SEO and highly dynamic data, but puts load on the server.\n3. **SSG (Static Site Generation)**: Next.js generates the HTML at *build time*. The HTML is cached on a CDN and served instantly to all users. Blazing fast, great for SEO, perfect for blogs or docs that rarely change.",
-    "difficulty": "hard",
     "category": "React.js"
   },
   {
@@ -1419,32 +1545,74 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "category": "React.js"
   },
   {
-    "_id": "6a454d73804dde39cc65cf51",
-    "question": "How would you delay an API call until a component is mounted?",
-    "answer": "In modern React (using Functional Components), we use the `useEffect` hook to achieve this.\n\nBy passing an empty dependency array `[]` as the second argument to `useEffect`, we tell React to run the inner function (the API call) only *once*, immediately after the component is rendered to the screen. \n\nThis mimics the behavior of `componentDidMount` in older Class components.\n\n```javascript\nimport React, { useEffect } from 'react';\n\nconst MyFunctionalComponent = () => {\n  useEffect(() => {\n    // API call goes here. It runs only once after mount.\n    fetchData();\n  }, []);\n\n  return <div>Hello</div>;\n}\n```",
+    "_id": "6a454d73804dde39cc65cfbc",
+    "question": "What is the difference between the Next.js App Router and Pages Router? Which one is preferred?",
+    "answer": "Next.js offers two routing systems: the traditional **Pages Router** and the modern **App Router** (introduced in Next.js 13).\n\n### 1. Pages Router (`/pages` directory)\n- **Routing**: Every file inside `/pages` automatically becomes a route (e.g., `pages/about.js` -> `/about`).\n- **Data Fetching**: Relies on page-level functions like `getServerSideProps` (SSR), `getStaticProps` (SSG), and `getStaticPaths`.\n- **Component Type**: All components are rendered on the client-side by default (traditional React components).\n\n### 2. App Router (`/app` directory - Recommended)\n- **Routing**: Folder-based routing where folders define paths and `page.js` files render the UI (e.g., `app/about/page.js` -> `/about`). Supports advanced layout nesting.\n- **React Server Components (RSC)**: Components are Server Components by default. They run on the server and send pre-rendered HTML to the client, reducing JS bundle sizes. To use client-side logic (state, hooks, event listeners), you add `'use client'` at the top of the file.\n- **Data Fetching**: Simplified using standard asynchronous `fetch()` calls directly inside Server Components without special functions.\n\n| Feature | Pages Router | App Router |\n|---|---|---|\n| **Routing Schema** | File-based (`pages/about.js`) | Folder-based (`app/about/page.js`) |\n| **Default Components** | Client Components | Server Components (RSC) |\n| **Layouts** | Custom layout wrappers | Native nested layouts (`layout.js`) |\n| **Data Fetching** | `getStaticProps`, `getServerSideProps` | Asynchronous `async/await fetch()` |",
     "difficulty": "medium",
-    "category": "React.js"
+    "category": "Next.js"
   },
   {
-    "_id": "6a454d73804dde39cc65cf53",
-    "question": "What is the difference between props and state in React?",
-    "answer": "**Props (Properties)** are used to pass data from a parent component down to a child component. They are **read-only** (immutable), meaning the child component cannot modify the props it receives.\n\n**State** is used to store and manage data *within* a single component. State is local to that specific component. When state is updated (using a setter like `setCount`), the component automatically re-renders to reflect the new data.\n\nIn short: Props get passed down like instructions from a boss. State is a component's own personal memory.",
-    "difficulty": "easy",
-    "category": "React.js"
+    "_id": "6a454d73804dde39cc65cf7d",
+    "question": "What is the difference between SSR, CSR, and SSG in Next.js?",
+    "answer": "These are three different rendering strategies:\n\n1. **CSR (Client-Side Rendering)**: Traditional React. The browser downloads a bare HTML file and a massive JS bundle, then renders the UI entirely in the browser. Slow initial load, bad for SEO.\n2. **SSR (Server-Side Rendering)**: Next.js generates the HTML on the server *on every single request*. Great for SEO and highly dynamic data, but puts load on the server.\n3. **SSG (Static Site Generation)**: Next.js generates the HTML at *build time*. The HTML is cached on a CDN and served instantly to all users. Blazing fast, great for SEO, perfect for blogs or docs that rarely change.",
+    "difficulty": "hard",
+    "category": "Next.js"
   },
   {
-    "_id": "6a454d73804dde39cc65cf5e",
-    "question": "Why can't browsers read JSX?",
-    "answer": "Browsers have built-in JavaScript engines (like Chrome's V8) that only understand standard JavaScript syntax. JSX is NOT standard JavaScript; it is a custom syntax extension created by the React team.\n\nTo enable a browser to understand your React code, the JSX files must first be transformed into standard JavaScript objects (specifically `React.createElement()` calls). This process is known as **transpilation**, and it is typically handled automatically by tools like **Babel** before the code reaches the browser.",
-    "difficulty": "medium",
-    "category": "React.js"
+    "_id": "6a454d73804dde39cc61017",
+    "question": "Explain CSR vs SSR vs SSG vs ISR in Next.js. When should you use which?",
+    "answer": "Next.js supports 4 distinct rendering strategies:\n\n1. **CSR (Client-Side Rendering)**: Rendered in browser JS. Use for private user dashboards behind auth.\n2. **SSR (Server-Side Rendering)**: Generated on server *on every request*. Use for highly dynamic pages needing real-time data & SEO (e.g. stock prices, feeds).\n3. **SSG (Static Site Generation)**: Generated at *build time*. Use for pages with content that rarely changes (e.g. blogs, documentation).\n4. **ISR (Incremental Static Regeneration)**: Re-generates static pages in background after specified timeout without rebuilding full site. Best for e-commerce products.",
+    "difficulty": "hard",
+    "category": "Next.js"
   },
   {
-    "_id": "6a454d73804dde39cc65cf5f",
-    "question": "What are the lifecycle methods of React class components?",
-    "answer": "Before React Hooks, Class components relied heavily on lifecycle methods to execute code at specific points in time. The main ones are:\n\n1. **componentDidMount()**: Runs once right after the component is rendered to the screen (perfect for API calls).\n2. **componentDidUpdate()**: Runs after the component re-renders due to a state or prop change.\n3. **componentWillUnmount()**: Runs right before the component is removed from the screen (used for cleanup, like canceling timers).\n\n*(Note: Modern functional components achieve all of this using the `useEffect` hook.)*",
+    "_id": "6a454d73804dde39cc61018",
+    "question": "Explain React Server Components (RSC) vs Client Components in Next.js App Router.",
+    "answer": "In the Next.js App Router, components are **Server Components** by default.\n\n- **Server Components (RSC)**:\n  - Executed ONLY on the server.\n  - Zero JavaScript added to the client bundle.\n  - Can directly access database/filesystem securely.\n  - Cannot use React hooks (`useState`, `useEffect`) or browser event listeners.\n- **Client Components**:\n  - Marked with `'use client'` directive at top.\n  - Rendered on server, then hydrated on client.\n  - Can use state, effects, browser APIs, and event handlers.",
+    "difficulty": "hard",
+    "category": "Next.js"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf47",
+    "question": "What are the core principles of Redux?",
+    "answer": "There are three core principles of Redux:\n\n1. **Single Source of Truth**: The state of your whole application is stored in an object tree within a single store.\n2. **State is Read-Only**: The only way to change the state is to emit an action (an object describing what happened).\n3. **Changes are Made with Pure Functions**: To specify how the state tree is transformed by actions, you write pure reducers.",
     "difficulty": "medium",
-    "category": "React.js"
+    "category": "Redux & State Management"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf4c",
+    "question": "What is useSelector hook and why we use it?",
+    "answer": "The `useSelector` hook is a function provided by the `react-redux` library that allows us to extract data from the Redux store state.\n\nIt replaces the older `mapStateToProps` function used in class components. It automatically subscribes the functional component to the Redux store, meaning the component will re-render any time the specific piece of state it is selecting gets updated.\n\n```javascript\nimport { useSelector } from 'react-redux';\n\nfunction UserProfile() {\n  // Extracts just the 'user' object from the global Redux state\n  const user = useSelector((state) => state.auth.user);\n  return <div>{user.name}</div>;\n}\n```",
+    "difficulty": "medium",
+    "category": "Redux & State Management"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf60",
+    "question": "What is the difference between useDispatch() and useSelector()?",
+    "answer": "`useDispatch` and `useSelector` are the two primary hooks provided by React-Redux.\n\n- **useDispatch()**: Returns the `dispatch` function from the Redux store. It is used to *send* actions to the store to trigger state changes. (e.g., `dispatch({ type: 'INCREMENT' })`)\n- **useSelector()**: Allows you to *read* and extract data from the Redux store state. It subscribes the component to that specific piece of state, triggering a re-render if it changes.",
+    "difficulty": "medium",
+    "category": "Redux & State Management"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cfbe",
+    "question": "What is Zustand and how does it compare to Redux Toolkit for state management in React?",
+    "answer": "**Zustand** is a lightweight, fast, and simple state management library based on simplified flux principles. It is often preferred over Redux Toolkit for small-to-medium apps due to its zero-boilerplate setup.\n\n### 1. Zustand\n- **Boilerplate**: Extremely low. You define a store hook in a single function call.\n- **Usage**: No `<Provider>` wrapper required at the root level of your app. You just import the custom hook and use it directly.\n- **Rendering**: Only re-renders components that select specific slices of state.\n- **Simplicity**: No complex reducers, action types, or slice configurations.\n\n### 2. Redux Toolkit (RTK)\n- **Boilerplate**: Moderate-to-high. Requires creating slices, configureStore, and wrapping the app in a `<Provider>`.\n- **Developer Tooling**: Unmatched. Supports Redux DevTools (time-travel debugging), middlewares, and standard integration structures.\n- **Scalability**: Excellent for enterprise apps with complex state dependencies and side-effects.\n\n```javascript\n// Zustand Store Example\nimport { create } from 'zustand';\n\nconst useCounterStore = create((set) => ({ \n  count: 0,\n  increment: () => set((state) => ({ count: state.count + 1 })),\n  reset: () => set({ count: 0 })\n}));\n\n// React Component Usage:\nfunction Counter() {\n  const { count, increment } = useCounterStore();\n  return <button onClick={increment}>Count: {count}</button>;\n}\n```",
+    "difficulty": "medium",
+    "category": "Redux & State Management"
+  },
+  {
+    "_id": "6a454d73804dde39cc61019",
+    "question": "Explain the Redux Data Flow architecture.",
+    "answer": "Redux enforces a strict unidirectional data flow:\n\n1. **UI Action**: User clicks a button in a React component.\n2. **Dispatch Action**: Component dispatches an Action object (`{ type: 'cart/addItem', payload: item }`).\n3. **Reducer**: Redux passes current state and action into a pure **Reducer** function.\n4. **Store Update**: Reducer returns a new state snapshot, updating the centralized Redux Store.\n5. **Re-render**: Subscribed UI components re-render automatically with updated state (`useSelector`).",
+    "difficulty": "medium",
+    "category": "Redux & State Management"
+  },
+  {
+    "_id": "6a454d73804dde39cc61020",
+    "question": "Why choose Redux Toolkit (RTK) over plain Redux?",
+    "answer": "Redux Toolkit is the official, opinionated toolset for efficient Redux development.\n\n- **Eliminates Boilerplate**: Replaces complex action creators, switch-case reducers, and constants with single `createSlice()`.\n- **Built-in Immer**: Allows writing mutable-style logic (`state.count++`) while safely returning immutable updates under the hood.\n- **Built-in Thunk & DevTools**: Includes `createAsyncThunk` and Redux DevTools out of the box with zero extra config.",
+    "difficulty": "medium",
+    "category": "Redux & State Management"
   },
   {
     "_id": "6a454d73804dde39cc65cf54",
@@ -1601,207 +1769,256 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
     "category": "Node & Express"
   },
   {
-    "_id": "6a454d73804dde39cc65cf46",
-    "question": "How do you ensure data validation in a MERN stack application?",
-    "answer": "Data validation should be ensured on both the client-side and server-side:\n\n1. **Backend (Express.js)**: Using libraries like `Joi`, `express-validator`, or `Zod` to validate incoming request bodies before saving to the database. Mongoose schemas also provide built-in validation.\n2. **Frontend (React.js)**: Using form validation libraries like `Formik` combined with `Yup`, or `React Hook Form` to give immediate feedback to the user before they submit the form.\n\n```javascript\n// Frontend Validation Example using Formik & Yup\nconst formik = useFormik({\n  initialValues: { contact: '' },\n  validationSchema: Yup.object().shape({\n    contact: Yup.number().required('Contact is required')\n  }),\n  onSubmit: (values) => console.log(values)\n});\n```",
+    "_id": "6a454d73804dde39cc61021",
+    "question": "Explain REST API design principles and HTTP methods (PUT vs PATCH vs POST).",
+    "answer": "REST (Representational State Transfer) is an architectural style for designing APIs based on resources accessible via standard HTTP URIs.\n\n**HTTP Methods:**\n- **`POST`**: Creates a new resource.\n- **`PUT`**: Replaces an existing resource completely (must send full object representation).\n- **`PATCH`**: Modifies specific fields of an existing resource partially.\n- **`DELETE`**: Removes the resource.\n- **`GET`**: Retrieves data (idempotent & safe).",
+    "difficulty": "easy",
+    "category": "REST API & GraphQL"
+  },
+  {
+    "_id": "6a454d73804dde39cc61022",
+    "question": "What is API Idempotency and why is it important?",
+    "answer": "An HTTP method is **Idempotent** if making multiple identical requests has the exact same side-effect on the server as making a single request.\n\n- **Idempotent**: `GET`, `PUT`, `DELETE`, `HEAD` (Executing `DELETE /users/5` ten times leaves user 5 deleted without changing server state further).\n- **Non-Idempotent**: `POST` (Executing `POST /payments` ten times could charge user 10 times!).",
     "difficulty": "medium",
-    "category": "Node & Express"
+    "category": "REST API & GraphQL"
   },
   {
-    "_id": "6a454d73804dde39cc65cf49",
-    "question": "Why do we use an .env file in a MERN stack application?",
-    "answer": "We use an `.env` file in a MERN stack application to securely store and manage sensitive data such as database credentials, secret keys, and API keys, as well as environment-specific configuration settings.\n\nThis prevents sensitive information from being hardcoded into the source code and accidentally uploaded to public repositories like GitHub.\n\n```env\nPORT=5000\nSECRET_KEY=MY_SUPER_SECRET_KEY\nFRONTEND_URL=http://localhost:3000\nJWT_EXPIRES_IN=1d\n```",
+    "_id": "6a454d73804dde39cc61023",
+    "question": "What is HTTP Status Code 401 Unauthorized vs 403 Forbidden?",
+    "answer": "- **`401 Unauthorized`**: Authentication is required and has failed or has not yet been provided. (The server doesn't know who you are! Example: Missing JWT token).\n- **`403 Forbidden`**: The server knows who you are (authenticated), but you do NOT have permission/authorization to access the requested resource. (Example: Standard user attempting Admin deletion API).",
     "difficulty": "easy",
-    "category": "Node & Express"
+    "category": "REST API & GraphQL"
   },
   {
-    "_id": "6a454d73804dde39cc65cf52",
-    "question": "What is a Collection in MongoDB?",
-    "answer": "A collection in MongoDB is the equivalent of a Table in a relational SQL database. It is a group of MongoDB documents that are stored together.\n\nUnlike SQL tables, collections do not enforce a strict schema by default (schemaless). This means documents inside the same collection can have completely different fields, arrays, and nested objects. \n\nFor example, one User document might have a `purchases` array, while another User document in the exact same collection might have a `membershipTier` field instead.",
-    "difficulty": "easy",
-    "category": "MongoDB & Databases"
+    "_id": "6a454d73804dde39cc61024",
+    "question": "GraphQL vs REST API: What are Query, Mutation, and Subscription?",
+    "answer": "- **REST**: Multiple endpoints for multiple resources (`/users`, `/posts`), prone to Over-fetching (getting extra fields) and Under-fetching (needing multiple roundtrips).\n- **GraphQL**: Single `/graphql` endpoint where clients request *exact* data fields needed.\n\n**3 Operations in GraphQL:**\n1. **Query**: Fetching data (equivalent to GET).\n2. **Mutation**: Modifying data (equivalent to POST/PUT/DELETE).\n3. **Subscription**: Real-time bi-directional streaming over WebSockets.",
+    "difficulty": "hard",
+    "category": "REST API & GraphQL"
   },
   {
-    "_id": "6a454d73804dde39cc65cf5c",
-    "question": "What is the default port number for MongoDB?",
-    "answer": "The default port number for MongoDB is **27017**.\n\nWhen you run MongoDB locally without specifying a port, you connect to it using the URI string: `mongodb://localhost:27017`. Knowing this default is important for configuration and troubleshooting database connection issues.",
-    "difficulty": "easy",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf55",
-    "question": "What are the data types supported by MongoDB?",
-    "answer": "MongoDB supports a wide variety of BSON (Binary JSON) data types, including:\n\n- **String**: For text.\n- **Number**: For integers and floats.\n- **Boolean**: For true/false values.\n- **Date**: For storing dates and times.\n- **Array**: For lists of values.\n- **Object**: For nested/embedded documents.\n- **ObjectId**: A unique ID used for document primary keys (`_id`).\n- **Null**: For empty fields.\n- **Regex**: For storing regular expressions.\n- **BinaryData**: For storing raw binary data (like images).",
-    "difficulty": "medium",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cfb4",
-    "question": "What is the role of the `_id` field in MongoDB documents?",
-    "answer": "The `_id` field acts as the unique primary key for every document in a collection. If you insert a document without an `_id` field, MongoDB automatically generates a unique 12-byte **ObjectId** for it, containing timestamps and machine-specific values.",
-    "difficulty": "easy",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf62",
-    "question": "How is MongoDB better than SQL databases?",
-    "answer": "MongoDB is often preferred over relational SQL databases for dealing with unstructured or semi-structured data because it stores information in a highly flexible, JSON-like format (BSON).\n\nUnlike SQL, where every row must strictly adhere to predefined columns, MongoDB is schemaless. Documents in a single collection can have completely different fields. This allows developers to iterate and change the data structure easily without running complex database migrations.",
-    "difficulty": "medium",
-    "category": "MongoDB & Databases"
+    "_id": "6a454d73804dde39cc61025",
+    "question": "What is the N+1 problem in GraphQL and how does DataLoader solve it?",
+    "answer": "The **N+1 Problem** occurs when fetching nested relationships in GraphQL. For 1 parent query returning N items, the resolver executes 1 initial DB query plus N separate DB queries for child items (e.g. 100 posts cause 101 DB queries!).\n\n**DataLoader Solution:**\nDataLoader batches and caches individual requests within a single execution tick. It collects all child IDs requested in a tick and executes 1 batch DB query (`SELECT * FROM users WHERE id IN (...)`), reducing 101 queries down to just 2 DB queries!",
+    "difficulty": "hard",
+    "category": "REST API & GraphQL"
   },
   {
     "_id": "6a454d73804dde39cc65cfb6",
     "question": "Compare Relational (SQL) and Non-Relational (NoSQL) Databases.",
     "answer": "- **Relational (SQL)**: Structured tables, schemas, relations, ACID transactional compliance. Ideal for complex JOIN queries (e.g. banking).\n- **Non-Relational (NoSQL)**: Flexible schemas, dynamic collections, horizontal scaling. Designed for high volume, unstructured storage, and fast performance.",
     "difficulty": "medium",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf63",
-    "question": "How do you insert a document into a MongoDB collection?",
-    "answer": "To insert a document into a MongoDB collection using the native driver or Mongo Shell, you use:\n\n- **`insertOne()`**: Adds a single document to the collection.\n- **`insertMany()`**: Takes an array of documents and inserts them all at once.\n\n*(When using Mongoose in an Express app, you typically use `Model.create()` or `new Model().save()` instead.)*",
-    "difficulty": "easy",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf4a",
-    "question": "Why do we use the $set modifier in MongoDB?",
-    "answer": "The `$set` modifier in MongoDB is used to update specific fields in a document without overwriting the entire document.\n\nIt allows us to change the value of an existing field or add a completely new field if it doesn't already exist in the document. If we didn't use `$set` during an update, MongoDB might replace the entire document with only the updated fields.\n\n```javascript\ndb.users.updateOne(\n  { _id: ObjectId(\"4b253b0...\") },\n  { $set: { location: \"New York\" } }\n);\n```",
-    "difficulty": "medium",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cfb3",
-    "question": "Does MongoDB support foreign key constraints?",
-    "answer": "No. MongoDB is a NoSQL, non-relational database and does not support traditional SQL foreign key constraints or cascading deletes.\n\nInstead, we model relationships using:\n1. **Document Referencing (Normalization)**: Storing the ID of another document manually.\n2. **Embedded Documents (Denormalization)**: Nesting the associated document directly inside the parent document (preferred in NoSQL for fast reads).",
-    "difficulty": "easy",
-    "category": "MongoDB & Databases"
+    "category": "SQL & Databases"
   },
   {
     "_id": "6a454d73804dde39cc65cf83",
     "question": "What is the difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN in SQL?",
     "answer": "In relational databases (like MySQL or PostgreSQL), JOINs are used to combine rows from two or more tables based on a related column.\n\n- **INNER JOIN**: Returns only the records that have matching values in *both* tables. If there is no match, the row is dropped.\n- **LEFT JOIN (Left Outer)**: Returns *all* records from the left table, and the matched records from the right table. If there's no match, the right side returns NULL.\n- **RIGHT JOIN (Right Outer)**: Returns *all* records from the right table, and the matched records from the left table. If there's no match, the left side returns NULL.",
     "difficulty": "medium",
-    "category": "MongoDB & Databases"
+    "category": "SQL & Databases"
   },
   {
     "_id": "6a454d73804dde39cc65cfb5",
     "question": "Explain SQL Stored Procedures and Triggers.",
     "answer": "- **Stored Procedure**: A prepared batch of SQL statements that are saved in the database engine, allowing them to be executed repeatedly (like a function inside SQL).\n- **Trigger**: A database object that automatically fires in response to specific events (such as `INSERT`, `UPDATE`, or `DELETE`) on a table.",
     "difficulty": "medium",
-    "category": "MongoDB & Databases"
+    "category": "SQL & Databases"
   },
   {
     "_id": "6a454d73804dde39cc65cf84",
     "question": "What are ACID properties in database transactions?",
     "answer": "ACID is a set of properties that guarantee database transactions are processed reliably, critical for financial systems.\n\n1. **Atomicity**: The transaction is \"all or nothing.\" If one step fails, the entire transaction is rolled back (e.g., deducting money from A, but failing to add to B).\n2. **Consistency**: The database must remain in a valid state before and after the transaction, adhering to all constraints.\n3. **Isolation**: Concurrent transactions execute as if they were running sequentially. One transaction cannot read intermediate, uncommitted data of another.\n4. **Durability**: Once a transaction is committed, it is permanently saved to disk, surviving system crashes.",
     "difficulty": "hard",
-    "category": "MongoDB & Databases"
+    "category": "SQL & Databases"
+  },
+  {
+    "_id": "6a454d73804dde39cc61026",
+    "question": "Explain SQL Joins: INNER, LEFT, RIGHT, and FULL OUTER JOIN.",
+    "answer": "- **INNER JOIN**: Returns only matching rows in both tables.\n- **LEFT JOIN**: Returns all rows from left table, and matching rows from right table (NULL if no match).\n- **RIGHT JOIN**: Returns all rows from right table, and matching rows from left table.\n- **FULL OUTER JOIN**: Returns all rows when there is a match in either left or right table.",
+    "difficulty": "medium",
+    "category": "SQL & Databases"
+  },
+  {
+    "_id": "6a454d73804dde39cc61027",
+    "question": "What is Database Indexing? When should you NOT index a column?",
+    "answer": "A Database Index is a data structure (usually a B-Tree) that improves the speed of data retrieval operations on a table at the cost of extra storage and slower writes.\n\n**When NOT to index:**\n1. Small tables with few rows (full table scan is faster).\n2. Columns updated constantly (every write rebuilds the index).\n3. Low-cardinality columns (e.g. `gender` or `status` with only 2 distinct values).",
+    "difficulty": "medium",
+    "category": "SQL & Databases"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf52",
+    "question": "What is a Collection in MongoDB?",
+    "answer": "A collection in MongoDB is the equivalent of a Table in a relational SQL database. It is a group of MongoDB documents that are stored together.\n\nUnlike SQL tables, collections do not enforce a strict schema by default (schemaless). This means documents inside the same collection can have completely different fields, arrays, and nested objects. \n\nFor example, one User document might have a `purchases` array, while another User document in the exact same collection might have a `membershipTier` field instead.",
+    "difficulty": "easy",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf5c",
+    "question": "What is the default port number for MongoDB?",
+    "answer": "The default port number for MongoDB is **27017**.\n\nWhen you run MongoDB locally without specifying a port, you connect to it using the URI string: `mongodb://localhost:27017`. Knowing this default is important for configuration and troubleshooting database connection issues.",
+    "difficulty": "easy",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf55",
+    "question": "What are the data types supported by MongoDB?",
+    "answer": "MongoDB supports a wide variety of BSON (Binary JSON) data types, including:\n\n- **String**: For text.\n- **Number**: For integers and floats.\n- **Boolean**: For true/false values.\n- **Date**: For storing dates and times.\n- **Array**: For lists of values.\n- **Object**: For nested/embedded documents.\n- **ObjectId**: A unique ID used for document primary keys (`_id`).\n- **Null**: For empty fields.\n- **Regex**: For storing regular expressions.\n- **BinaryData**: For storing raw binary data (like images).",
+    "difficulty": "medium",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cfb4",
+    "question": "What is the role of the `_id` field in MongoDB documents?",
+    "answer": "The `_id` field acts as the unique primary key for every document in a collection. If you insert a document without an `_id` field, MongoDB automatically generates a unique 12-byte **ObjectId** for it, containing timestamps and machine-specific values.",
+    "difficulty": "easy",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf62",
+    "question": "How is MongoDB better than SQL databases?",
+    "answer": "MongoDB is often preferred over relational SQL databases for dealing with unstructured or semi-structured data because it stores information in a highly flexible, JSON-like format (BSON).\n\nUnlike SQL, where every row must strictly adhere to predefined columns, MongoDB is schemaless. Documents in a single collection can have completely different fields. This allows developers to iterate and change the data structure easily without running complex database migrations.",
+    "difficulty": "medium",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf63",
+    "question": "How do you insert a document into a MongoDB collection?",
+    "answer": "To insert a document into a MongoDB collection using the native driver or Mongo Shell, you use:\n\n- **`insertOne()`**: Adds a single document to the collection.\n- **`insertMany()`**: Takes an array of documents and inserts them all at once.\n\n*(When using Mongoose in an Express app, you typically use `Model.create()` or `new Model().save()` instead.)*",
+    "difficulty": "easy",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cf4a",
+    "question": "Why do we use the $set modifier in MongoDB?",
+    "answer": "The `$set` modifier in MongoDB is used to update specific fields in a document without overwriting the entire document.\n\nIt allows us to change the value of an existing field or add a completely new field if it doesn't already exist in the document. If we didn't use `$set` during an update, MongoDB might replace the entire document with only the updated fields.\n\n```javascript\ndb.users.updateOne(\n  { _id: ObjectId(\"4b253b0...\") },\n  { $set: { location: \"New York\" } }\n);\n```",
+    "difficulty": "medium",
+    "category": "MongoDB"
+  },
+  {
+    "_id": "6a454d73804dde39cc65cfb3",
+    "question": "Does MongoDB support foreign key constraints?",
+    "answer": "No. MongoDB is a NoSQL, non-relational database and does not support traditional SQL foreign key constraints or cascading deletes.\n\nInstead, we model relationships using:\n1. **Document Referencing (Normalization)**: Storing the ID of another document manually.\n2. **Embedded Documents (Denormalization)**: Nesting the associated document directly inside the parent document (preferred in NoSQL for fast reads).",
+    "difficulty": "easy",
+    "category": "MongoDB"
   },
   {
     "_id": "6a454d73804dde39cc65cfb7",
     "question": "How do you do JOIN operations in MongoDB?",
     "answer": "In MongoDB, we can perform JOIN-like operations using the **`$lookup`** aggregation stage to fetch documents from a secondary collection.\n\n```javascript\n// Aggregating Orders with matching Users\ndb.orders.aggregate([\n  {\n    $lookup: {\n      from: \"users\", // join table\n      localField: \"userId\",\n      foreignField: \"_id\",\n      as: \"user_details\" // output array\n    }\n  }\n])\n```",
     "difficulty": "medium",
-    "category": "MongoDB & Databases"
+    "category": "MongoDB"
   },
   {
     "_id": "6a454d73804dde39cc65cf73",
     "question": "How does Mongoose's .populate() work, and how does it compare to SQL JOINs?",
     "answer": "`.populate()` is Mongoose's way of referencing documents in other collections, mimicking a JOIN in SQL.\n\nIf a `Post` document has an `author` field containing a User's ObjectId, `.populate('author')` will automatically run a second query under the hood to fetch that User document and replace the ObjectId with the actual User object in the returned JSON.\n\n**Difference from SQL JOINs**:\nSQL JOINs happen entirely inside the database engine and are highly optimized. Mongoose's `.populate()` actually executes multiple queries to the database and merges the data inside your Node.js server. For massive datasets, `.populate()` can be slower than using MongoDB's native `$lookup` aggregation.",
     "difficulty": "medium",
-    "category": "MongoDB & Databases"
+    "category": "MongoDB"
   },
   {
     "_id": "6a454d73804dde39cc65cf71",
     "question": "Explain Indexing in MongoDB. Why is it important and what are its drawbacks?",
     "answer": "Indexes support the efficient execution of queries. Without an index, MongoDB must perform a *Collection Scan*—scanning every single document in a collection to select those that match the query. If a collection has 10 million users, finding one user by email without an index will be extremely slow.\n\nBy creating an index on the `email` field (`db.users.createIndex({ email: 1 })`), MongoDB uses a B-tree data structure to find the document in milliseconds.\n\n**Drawbacks**: \nIndexes take up RAM and Disk space. More importantly, they slow down write operations (`INSERT`, `UPDATE`, `DELETE`) because every time a document is written, the index must also be updated. Therefore, you should only index fields that are frequently queried.",
     "difficulty": "medium",
-    "category": "MongoDB & Databases"
+    "category": "MongoDB"
   },
   {
     "_id": "6a454d73804dde39cc65cf70",
     "question": "What is the MongoDB Aggregation Pipeline? Can you give an example?",
     "answer": "The aggregation pipeline is a framework for data aggregation. Documents enter a multi-stage pipeline that transforms them into aggregated results, similar to `GROUP BY` and `JOIN` in SQL.\n\nCommon stages include `$match` (filtering), `$group` (aggregating data), `$sort`, `$project` (reshaping the output), and `$lookup` (joining collections).\n\n```javascript\n// Example: Finding the total sales revenue per product category\nconst stats = await Order.aggregate([\n  { $match: { status: 'completed' } }, // 1. Filter completed orders\n  { \n    $group: { \n      _id: '$category', // 2. Group by category\n      totalRevenue: { $sum: '$price' },\n      numOrders: { $sum: 1 }\n    } \n  },\n  { $sort: { totalRevenue: -1 } } // 3. Sort by highest revenue\n]);\n```",
     "difficulty": "hard",
-    "category": "MongoDB & Databases"
+    "category": "MongoDB"
   },
   {
     "_id": "6a454d73804dde39cc65cf72",
     "question": "What is the difference between Replication and Sharding in MongoDB?",
     "answer": "Both are used for scaling, but they solve different problems:\n\n- **Replication (High Availability)**: Involves creating copies of your database across multiple servers (a Replica Set: 1 Primary, 2+ Secondaries). If the primary server crashes, a secondary automatically takes over. It ensures your data is safe and your app doesn't go down. It does *not* increase storage capacity.\n- **Sharding (Horizontal Scaling)**: Involves splitting a massive database across multiple machines. If you have 2TB of data but your servers only hold 1TB each, Sharding splits the data (e.g., users A-M on Server 1, N-Z on Server 2). It increases storage and write capacity.",
     "difficulty": "hard",
-    "category": "MongoDB & Databases"
-  },
-  {
-    "_id": "6a454d73804dde39cc65cf44",
-    "question": "What is MERN Stack and what are its components?",
-    "answer": "The MERN stack is a web development framework consisting of MongoDB, Express.js, React.js, and Node.js.\n\n- **MongoDB**: A NoSQL database that stores data in flexible, JSON-like documents.\n- **Express.js**: A fast, unopinionated web application framework for Node.js used to build APIs.\n- **React.js**: A front-end JavaScript library developed by Facebook for building user interfaces.\n- **Node.js**: A JavaScript runtime built on Chrome's V8 engine that allows for server-side execution of JavaScript code.",
-    "difficulty": "easy",
-    "category": "MERN & Security"
+    "category": "MongoDB"
   },
   {
     "_id": "6a454d73804dde39cc65cfb8",
     "question": "What is the difference between Authentication and Authorization?",
     "answer": "- **Authentication (AuthN)**: Verifies **who** a user is (e.g., entering username and password or logging in with Google).\n- **Authorization (AuthZ)**: Verifies **what** an authenticated user has permission to do (e.g., checking if the user is an Admin before allowing deletion of a file).",
     "difficulty": "easy",
-    "category": "MERN & Security"
+    "category": "Auth & Security"
+  },
+  {
+    "_id": "6a454d73804dde39cc61028",
+    "question": "Explain Role-Based Access Control (RBAC) implementation in MERN apps.",
+    "answer": "RBAC restricts system access to authorized users based on defined roles (e.g. `admin`, `editor`, `user`).\n\n**Implementation Strategy:**\n1. **Database**: Store `role` string or array of permissions in User model.\n2. **Backend Middleware**: Verify JWT token and check user role before executing controller handler (`restrictTo('admin')`).\n3. **Frontend Guard**: Protect routes with React Higher-Order Components / Protected Layouts that inspect user context role.",
+    "difficulty": "medium",
+    "category": "Auth & Security"
+  },
+  {
+    "_id": "6a454d73804dde39cc61029",
+    "question": "Where should you store JWT Tokens: HttpOnly Cookies vs localStorage?",
+    "answer": "- **`localStorage`**:\n  - Pros: Easy to access via JS.\n  - Cons: Vulnerable to **XSS (Cross-Site Scripting)** attacks. Any injected script can steal the token.\n- **`HttpOnly Cookie` (Recommended)**:\n  - Pros: Immune to XSS because client JS cannot read `HttpOnly` cookies. Browser attaches cookie automatically on API requests.\n  - Mitigation: Protect against CSRF using SameSite cookie attribute and Anti-CSRF tokens.",
+    "difficulty": "hard",
+    "category": "Auth & Security"
   },
   {
     "_id": "6a454d73804dde39cc65cf6e",
     "question": "Explain Cross-Origin Resource Sharing (CORS). How do you configure it in Express?",
     "answer": "CORS is a browser security mechanism that restricts web pages from making requests to a different domain than the one that served the web page. \n\nIf your React frontend is on `localhost:3000` and your Express backend is on `localhost:5000`, the browser will block API calls unless the backend explicitly allows `localhost:3000` via HTTP headers.\n\nIn Express, we use the `cors` middleware:\n```javascript\nconst cors = require('cors');\n\napp.use(cors({\n  origin: 'http://localhost:3000', // Allow only this domain\n  credentials: true, // Allow cookies to be sent\n  methods: ['GET', 'POST', 'PUT', 'DELETE']\n}));\n```",
     "difficulty": "medium",
-    "category": "MERN & Security"
+    "category": "Auth & Security"
   },
   {
     "_id": "6a454d73804dde39cc65cfb9",
     "question": "How do you secure a Node.js API against CSRF attacks?",
     "answer": "Cross-Site Request Forgery (CSRF) tricks a user's browser into executing an unwanted action on a trusted site where they are authenticated.\n\n**Prevention**:\n1. **Anti-CSRF Tokens**: Utilizing libraries like `csrf-csrf` or `csurf` to generate tokens that the frontend must include in headers for modification requests (POST/PUT).\n2. **SameSite Cookies**: Setting the `SameSite` attribute of cookies to `Strict` or `Lax` to prevent browsers from attaching credentials to cross-site requests.",
     "difficulty": "hard",
-    "category": "MERN & Security"
+    "category": "Auth & Security"
   },
   {
     "_id": "6a454d73804dde39cc65cf6f",
     "question": "How do you protect a Node.js Express application against common security vulnerabilities?",
     "answer": "As a 2-year experienced developer, I implement multiple layers of security:\n\n1. **Helmet**: Sets secure HTTP headers (prevents clickjacking, hides X-Powered-By).\n2. **Express Rate Limit**: Limits repeated requests to public APIs (e.g., login) to prevent brute-force and DoS attacks.\n3. **Data Sanitization**: \n   - Use `express-mongo-sanitize` to prevent NoSQL query injection (removing `$` operators).\n   - Use `xss-clean` to prevent Cross-Site Scripting (XSS) by stripping HTML from user inputs.\n4. **Bcrypt**: Always salt and hash passwords.\n5. **JWT HttpOnly Cookies**: Store JWTs in secure, httpOnly cookies rather than localStorage to prevent XSS theft.",
     "difficulty": "hard",
-    "category": "MERN & Security"
+    "category": "Auth & Security"
   },
   {
     "_id": "6a454d73804dde39cc65cf82",
     "question": "What is Clustering in Node.js and why is it used?",
     "answer": "Because Node.js is single-threaded, it normally only utilizes one CPU core. If you run a Node app on a 16-core server, 15 cores sit completely idle.\n\n**Clustering** allows you to spawn multiple Node.js processes (workers) that run simultaneously and share the same server port. This multiplies your application's throughput. In production, developers typically use process managers like **PM2** to handle clustering automatically rather than writing cluster logic manually.",
     "difficulty": "hard",
-    "category": "System Design & Architecture"
+    "category": "System Design & Performance"
   },
   {
     "_id": "6a454d73804dde39cc65cfba",
     "question": "What are Microservices and what is their primary use case?",
     "answer": "Microservices is an architectural style that structures an application as a collection of small, independent services communicating via APIs (REST or message queues like RabbitMQ).\n\n**Use Cases**:\n- Large teams working on separate services independently.\n- Scaling individual components of an app (e.g., scaling the payment service independently of the search service).\n- Mixing technology stacks (e.g., building user auth in Node.js and data science recommendations in Python).",
     "difficulty": "hard",
-    "category": "System Design & Architecture"
+    "category": "System Design & Performance"
   },
   {
     "_id": "6a454d73804dde39cc65cf85",
     "question": "How do you optimize a slow database query?",
     "answer": "As an experienced developer, I approach slow queries by:\n\n1. **Using Indexes**: Creating an index (like a B-Tree) on frequently searched columns (e.g., `email`) prevents full-table/collection scans.\n2. **Analyzing the Query Execution Plan**: Using `EXPLAIN` in SQL or `.explain()` in MongoDB to see if indexes are actually being utilized.\n3. **Limiting Returned Data**: Avoiding `SELECT *` or returning massive arrays. Only projecting the exact fields needed by the frontend.\n4. **Pagination**: Implementing cursor-based or limit/offset pagination to fetch small chunks of data.\n5. **Denormalization (NoSQL)**: Embedding frequently accessed data directly inside the document to avoid expensive `$lookup` or `.populate()` calls.",
     "difficulty": "hard",
-    "category": "System Design & Architecture"
+    "category": "System Design & Performance"
   },
   {
     "_id": "6a454d73804dde39cc65cf74",
     "question": "What is a Memory Leak in Node.js, and how would you debug it?",
     "answer": "A memory leak occurs when objects are no longer needed by the application but are still referenced by a variable or closure, preventing the Garbage Collector from freeing the memory. Over time, the RAM usage grows until the Node.js process crashes with a `Fatal Error: heap out of memory`.\n\n**Common Causes**:\n- Storing session data in global variables instead of a DB like Redis.\n- Unclosed database connections or streams.\n- Event listeners that are never removed.\n\n**How to debug**:\nYou can use tools like **Chrome DevTools** (by running node with `--inspect`) to take Heap Snapshots. You take a snapshot, simulate traffic, take another snapshot, and compare them to see exactly which objects are accumulating in memory.",
     "difficulty": "hard",
-    "category": "System Design & Architecture"
+    "category": "System Design & Performance"
   },
   {
     "_id": "6a454d73804dde39cc65cf75",
     "question": "If you were asked to build a real-time chat feature in a MERN app, how would you approach it?",
     "answer": "For real-time bi-directional communication, standard HTTP requests (which are stateless and client-initiated) are not suitable. I would use **WebSockets**, specifically the **Socket.io** library.\n\n**Architecture**:\n1. **Frontend (React)**: Connects to the Socket.io server. Listens for `receive_message` events to update the React state in real-time.\n2. **Backend (Node/Express)**: Attaches Socket.io to the Express HTTP server. It listens for `send_message` events from clients.\n3. **Database (MongoDB)**: When a message arrives at the backend, it is first saved to the `Messages` collection in MongoDB for persistence, and then instantly `broadcasted` to the recipient's socket room.\n4. **Scaling**: If the app grows and requires multiple Node.js instances, I would use the **Redis Adapter** for Socket.io to ensure messages are routed between different server instances.",
     "difficulty": "hard",
-    "category": "System Design & Architecture"
+    "category": "System Design & Performance"
+  },
+  {
+    "_id": "6a454d73804dde39cc61030",
+    "question": "Explain XSS, CSRF, and SQL Injection vulnerabilities and how to prevent them.",
+    "answer": "1. **XSS (Cross-Site Scripting)**: Attacker injects malicious JS into page. *Prevention*: Sanitize inputs (`DOMPurify`), use React auto-escaping, set Content Security Policy (CSP).\n2. **CSRF (Cross-Site Request Forgery)**: Forces authenticated user to execute unwanted action on site. *Prevention*: Use `SameSite=Strict` cookies and Anti-CSRF tokens.\n3. **SQL / NoSQL Injection**: Attacker injects raw DB queries via form input. *Prevention*: Use parameterized queries / ORMs (Mongoose, Sequelize, Prisma).",
+    "difficulty": "hard",
+    "category": "System Design & Performance"
   }
 
 ];
