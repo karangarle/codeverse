@@ -35,7 +35,7 @@ export default function LoginPage() {
   // Redirect if already logged in
   useEffect(() => {
     if (token) {
-      navigate("/");
+      navigate("/dashboard");
     }
   }, [token, navigate]);
 
@@ -59,7 +59,7 @@ export default function LoginPage() {
       
       setAuth(user, token);
       toast.success("Welcome back! Logging in...");
-      navigate("/");
+      navigate("/dashboard");
     } catch (error: any) {
       console.error(error);
       const errorMessage =

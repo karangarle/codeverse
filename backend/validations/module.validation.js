@@ -50,6 +50,15 @@ export const moduleResourceBodyValidation = [
     .optional()
     .isIn(["easy", "medium", "hard"])
     .withMessage("Invalid difficulty"),
+  body("roadmapId").optional().isString(),
+  body("subtopic").optional().isString(),
+  body("simpleExplanation").optional().isString(),
+  body("gujaratiExplanation").optional().isString(),
+  body("realLifeExample").optional().isString(),
+  body("interviewAnswer").optional().isString(),
+  body("practicalExample").optional().isString(),
+  body("followUpQuestions").optional().isArray(),
+  body("isStructured").optional().isBoolean(),
   body("command")
     .if(param("resource").equals("git-commands"))
     .notEmpty()
@@ -74,4 +83,12 @@ export const moduleResourceBodyValidation = [
     .optional()
     .isNumeric()
     .withMessage("Order must be a number"),
+];
+
+export const quizAttemptValidation = [
+  body("score").isInt({ min: 0 }).withMessage("Score must be a non-negative integer"),
+  body("total").isInt({ min: 1 }).withMessage("Total must be at least 1"),
+  body("topicId").optional().isString(),
+  body("difficulty").optional().isIn(["all", "easy", "medium", "hard"]),
+  body("durationSeconds").optional().isInt({ min: 0 }),
 ];

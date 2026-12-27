@@ -6,10 +6,15 @@ import {
   moduleResourceBodyValidation,
   moduleResourceIdValidation,
   moduleResourceParamValidation,
+  quizAttemptValidation,
 } from "../validations/module.validation.js";
 import {
   getRevisions,
   getInterviewQuestions,
+  getInterviewProgress,
+  upsertInterviewProgress,
+  getQuizAttempts,
+  createQuizAttempt,
   getGitCommands,
   getResourcePdfs,
   getYoutubeVideos,
@@ -23,6 +28,10 @@ const router = express.Router();
 
 router.get("/revisions", authMiddleware, getRevisions);
 router.get("/interviews", authMiddleware, getInterviewQuestions);
+router.get("/interview-progress", authMiddleware, getInterviewProgress);
+router.put("/interview-progress/:questionId", authMiddleware, upsertInterviewProgress);
+router.get("/quiz-attempts", authMiddleware, getQuizAttempts);
+router.post("/quiz-attempts", authMiddleware, quizAttemptValidation, validate, createQuizAttempt);
 router.get("/git-commands", authMiddleware, getGitCommands);
 router.get("/pdfs", authMiddleware, getResourcePdfs);
 router.get("/videos", authMiddleware, getYoutubeVideos);

@@ -36,7 +36,7 @@ export default function RegisterPage() {
   // Redirect if already logged in
   useEffect(() => {
     if (token) {
-      navigate("/");
+      navigate("/dashboard");
     }
   }, [token, navigate]);
 
@@ -63,7 +63,7 @@ export default function RegisterPage() {
       // Auto login after successful registration
       setAuth(user, token);
       toast.success("Account created! Logging in...");
-      navigate("/");
+      navigate("/dashboard");
     } catch (error: any) {
       console.error(error);
       const errorMessage =
