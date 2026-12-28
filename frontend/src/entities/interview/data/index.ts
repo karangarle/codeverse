@@ -1,17 +1,37 @@
-import { staticInterviewQuestions, type InterviewQuestion as LegacyInterviewQuestion } from "@/shared/data/staticData";
+import {
+  staticInterviewQuestions,
+  type InterviewQuestion as LegacyInterviewQuestion,
+} from "@/shared/data/staticData";
 import type { StructuredInterviewQuestion } from "../model/types";
 import { INTERVIEW_ROADMAP, getRoadmapTopicById } from "./roadmap";
 import { webAndFrontendQuestions } from "./topics/webAndFrontend";
 import { jsAndReactQuestions } from "./topics/jsAndReact";
 import { backendAndDbQuestions } from "./topics/backendAndDb";
 import { fullstackDsaHrQuestions } from "./topics/fullstackDsaHr";
+import { WORKBOOK_EXTRAS_WEB_JS } from "./workbookExtrasWebJs";
+import { WORKBOOK_EXTRAS_BACKEND } from "./workbookExtrasBackend";
+
+const ALL_EXTRAS = {
+  ...WORKBOOK_EXTRAS_WEB_JS,
+  ...WORKBOOK_EXTRAS_BACKEND,
+};
 
 const STRUCTURED_QUESTIONS: StructuredInterviewQuestion[] = [
   ...webAndFrontendQuestions,
   ...jsAndReactQuestions,
   ...backendAndDbQuestions,
   ...fullstackDsaHrQuestions,
-];
+].map((q) => {
+  const extra = ALL_EXTRAS[q._id];
+  if (!extra) return q;
+  return {
+    ...q,
+    visualExplanation: q.visualExplanation ?? extra.visualExplanation,
+    howItWorks: q.howItWorks ?? extra.howItWorks,
+    commonMistakes: q.commonMistakes ?? extra.commonMistakes,
+    practiceTasks: q.practiceTasks ?? extra.practiceTasks,
+  };
+});
 
 function mapLegacyToRoadmapId(q: LegacyInterviewQuestion): string {
   const cat = q.category.trim().toLowerCase();

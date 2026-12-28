@@ -58,6 +58,17 @@ export interface QuizQuestion {
   explanation?: string;
 }
 
+export interface VisualStep {
+  label: string;
+  detail: string;
+}
+
+export interface VisualExplanation {
+  title?: string;
+  steps?: VisualStep[];
+  diagram?: string;
+}
+
 export interface StructuredInterviewQuestion {
   _id: string;
   roadmapId: string;
@@ -67,14 +78,18 @@ export interface StructuredInterviewQuestion {
   difficulty: DifficultyLevel;
   /** Legacy markdown answer kept for backward compatibility and quick search */
   answer: string;
-  /** 7-part structured format */
+  /** 10-part beginner-to-interview teacher format */
   simpleExplanation?: string;
   gujaratiExplanation?: string;
   realLifeExample?: string;
+  practicalExample?: string;
+  visualExplanation?: VisualExplanation;
+  howItWorks?: string[];
   interviewAnswer?: string;
   followUpQuestions?: string[];
-  practicalExample?: string;
+  commonMistakes?: string[];
+  practiceTasks?: string[];
   quiz?: QuizQuestion;
-  /** Flag to distinguish curated 7-part guides from legacy Q&A entries */
+  /** Flag to distinguish curated full workbook guides from legacy Q&A entries */
   isStructured?: boolean;
 }

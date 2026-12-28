@@ -10,6 +10,23 @@ const quizSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const visualStepSchema = new mongoose.Schema(
+  {
+    label: { type: String, required: true },
+    detail: { type: String, default: "" },
+  },
+  { _id: false }
+);
+
+const visualExplanationSchema = new mongoose.Schema(
+  {
+    title: { type: String, default: "" },
+    steps: { type: [visualStepSchema], default: [] },
+    diagram: { type: String, default: "" },
+  },
+  { _id: false }
+);
+
 const interviewQuestionSchema = new mongoose.Schema(
   {
     question: {
@@ -41,38 +58,18 @@ const interviewQuestionSchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
-    simpleExplanation: {
-      type: String,
-      default: "",
-    },
-    gujaratiExplanation: {
-      type: String,
-      default: "",
-    },
-    realLifeExample: {
-      type: String,
-      default: "",
-    },
-    interviewAnswer: {
-      type: String,
-      default: "",
-    },
-    followUpQuestions: {
-      type: [String],
-      default: [],
-    },
-    practicalExample: {
-      type: String,
-      default: "",
-    },
-    quiz: {
-      type: quizSchema,
-      default: undefined,
-    },
-    isStructured: {
-      type: Boolean,
-      default: false,
-    },
+    simpleExplanation: { type: String, default: "" },
+    gujaratiExplanation: { type: String, default: "" },
+    realLifeExample: { type: String, default: "" },
+    practicalExample: { type: String, default: "" },
+    visualExplanation: { type: visualExplanationSchema, default: undefined },
+    howItWorks: { type: [String], default: [] },
+    interviewAnswer: { type: String, default: "" },
+    followUpQuestions: { type: [String], default: [] },
+    commonMistakes: { type: [String], default: [] },
+    practiceTasks: { type: [String], default: [] },
+    quiz: { type: quizSchema, default: undefined },
+    isStructured: { type: Boolean, default: false },
   },
   {
     timestamps: true,

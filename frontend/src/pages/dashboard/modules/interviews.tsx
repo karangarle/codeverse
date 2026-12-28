@@ -4,23 +4,38 @@ import { api } from "@/shared/api/api";
 import { useDebounce } from "@/shared/hooks/useDebounce";
 import {
   ALL_INTERVIEW_QUESTIONS,
+  DAILY_TWO_HOUR_ROUTINE,
   DIFFICULTY_LEVELS,
+  FINAL_READINESS_CHECKLIST,
+  FOUR_STEP_ANSWER_FRAMEWORK,
   INTERVIEW_ROADMAP,
+  OFFICIAL_DOCS_LINKS,
+  SELF_INTRO_TEMPLATE,
+  THIRTY_DAY_REVISION_PLAN,
+  WORKBOOK_GLOSSARY,
+  WORKBOOK_STUDY_RULES,
   type DifficultyLevel,
   type QuizQuestion,
   type StructuredInterviewQuestion,
 } from "@/entities/interview";
 import {
+  AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Bookmark,
   BookOpen,
   Briefcase,
+  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Clock,
   Code2,
   Copy,
+  ExternalLink,
+  GitBranch,
+  GraduationCap,
   HelpCircle,
   Languages,
   Layers,
@@ -32,6 +47,7 @@ import {
   Sparkles,
   StickyNote,
   Target,
+  Workflow,
   XCircle,
 } from "lucide-react";
 
@@ -127,7 +143,7 @@ const RichText = ({ content }: { content: string }) => {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  Interactive Quiz Widget (Section 7)
+//  Interactive Quiz Widget (inside Section 10)
 // ─────────────────────────────────────────────────────────────────────────────
 const QuizCard = ({ quiz }: { quiz: QuizQuestion }) => {
   const [selected, setSelected] = useState<number | null>(null);
@@ -183,10 +199,8 @@ const QuizCard = ({ quiz }: { quiz: QuizQuestion }) => {
           }`}
         >
           <div>
-            <span className="font-bold mr-1.5">
-              {isCorrect ? "Correct!" : "Not quite."}
-            </span>
-            {quiz.explanation && <span className="text-zinc-200/90">{quiz.explanation}</span>}
+            <span className="font-bold mr-1.5">{isCorrect ? "Correct!" : "Not quite."}</span>
+            {quiz.explanation && <span className="opacity-90">{quiz.explanation}</span>}
           </div>
           <button
             type="button"
@@ -203,9 +217,9 @@ const QuizCard = ({ quiz }: { quiz: QuizQuestion }) => {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  7-Part Structured Answer View
+//  10-Part Beginner-to-Interview Answer View (Master Guide Style)
 // ─────────────────────────────────────────────────────────────────────────────
-const StructuredAnswer = ({
+const TenPartAnswer = ({
   q,
   showGujarati,
 }: {
@@ -256,13 +270,84 @@ const StructuredAnswer = ({
         </section>
       )}
 
-      {/* 4. Interview Answer */}
+      {/* 4. Practical Example */}
+      {q.practicalExample && (
+        <section className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-300 mb-2">
+            <Code2 size={14} />
+            <span>4. Practical Example</span>
+          </div>
+          <RichText content={q.practicalExample} />
+        </section>
+      )}
+
+      {/* 5. Visual Explanation (Interactive Flow Diagram) */}
+      {q.visualExplanation && (
+        <section className="rounded-xl border border-sky-500/25 bg-sky-500/5 p-4 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
+            <GitBranch size={14} />
+            <span>
+              5. Visual Explanation
+              {q.visualExplanation.title ? ` — ${q.visualExplanation.title}` : ""}
+            </span>
+          </div>
+
+          {q.visualExplanation.steps && q.visualExplanation.steps.length > 0 && (
+            <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-2">
+              {q.visualExplanation.steps.map((node, idx, arr) => (
+                <div key={idx} className="flex flex-col md:flex-row items-center gap-2">
+                  <div className="w-full md:w-auto min-w-[130px] rounded-xl border border-sky-500/30 bg-zinc-900/80 px-3.5 py-2.5 text-center shadow-sm">
+                    <div className="text-xs font-bold text-white">{node.label}</div>
+                    <div className="text-[11px] text-zinc-400 mt-0.5 leading-snug">
+                      {node.detail}
+                    </div>
+                  </div>
+                  {idx < arr.length - 1 && (
+                    <ArrowRight
+                      size={15}
+                      className="text-sky-400 rotate-90 md:rotate-0 flex-shrink-0"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {q.visualExplanation.diagram && (
+            <CodeBlock code={q.visualExplanation.diagram} lang="diagram" />
+          )}
+        </section>
+      )}
+
+      {/* 6. How It Works (Step-by-Step) */}
+      {q.howItWorks && q.howItWorks.length > 0 && (
+        <section className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
+            <Workflow size={14} />
+            <span>6. How It Works (Step by Step)</span>
+          </div>
+          <ol className="space-y-2">
+            {q.howItWorks.map((step, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                <span className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                  {idx + 1}
+                </span>
+                <span className="leading-relaxed">
+                  <InlineFormattedText text={step} />
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* 7. Interview Answer */}
       {q.interviewAnswer && (
-        <section className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <section className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
               <MessageSquareQuote size={14} />
-              <span>4. Interview Answer</span>
+              <span>7. Interview Answer</span>
             </div>
             <button
               type="button"
@@ -278,15 +363,18 @@ const StructuredAnswer = ({
           <blockquote className="border-l-2 border-emerald-500/60 pl-3.5 text-sm text-zinc-100 leading-relaxed italic">
             &ldquo;{q.interviewAnswer}&rdquo;
           </blockquote>
+          <p className="text-[11px] text-zinc-400">
+            4-Step Tip: Define → Why it matters → Small example → Limitation / trade-off.
+          </p>
         </section>
       )}
 
-      {/* 5. Important Follow-up Questions */}
+      {/* 8. Follow-up Questions */}
       {q.followUpQuestions && q.followUpQuestions.length > 0 && (
         <section className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2.5">
             <HelpCircle size={14} className="text-indigo-400" />
-            <span>5. Important Follow-up Questions</span>
+            <span>8. Follow-up Questions</span>
           </div>
           <ul className="space-y-1.5">
             {q.followUpQuestions.map((fq, idx) => (
@@ -299,27 +387,278 @@ const StructuredAnswer = ({
         </section>
       )}
 
-      {/* 6. Practical Example */}
-      {q.practicalExample && (
-        <section className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-300 mb-2">
-            <Code2 size={14} />
-            <span>6. Practical Example</span>
+      {/* 9. Common Mistakes */}
+      {q.commonMistakes && q.commonMistakes.length > 0 && (
+        <section className="rounded-xl border border-rose-500/25 bg-rose-500/5 p-4 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-300">
+            <AlertTriangle size={14} />
+            <span>9. Common Mistakes to Avoid</span>
           </div>
-          <RichText content={q.practicalExample} />
+          <ul className="space-y-1.5">
+            {q.commonMistakes.map((m, idx) => (
+              <li key={idx} className="flex items-start gap-2 text-sm text-zinc-300">
+                <span className="text-rose-400 font-bold text-xs mt-0.5">✕</span>
+                <span>
+                  <InlineFormattedText text={m} />
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
-      {/* 7. Test Your Knowledge */}
-      {q.quiz && (
-        <section className="rounded-xl border border-sky-500/25 bg-sky-500/5 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300 mb-2.5">
+      {/* 10. Practice Questions (MCQ + Hands-On Tasks) */}
+      {(q.quiz || (q.practiceTasks && q.practiceTasks.length > 0)) && (
+        <section className="rounded-xl border border-sky-500/25 bg-sky-500/5 p-4 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
             <Target size={14} />
-            <span>7. Test Your Knowledge</span>
+            <span>10. Practice Questions &amp; Tasks</span>
           </div>
-          <QuizCard quiz={q.quiz} />
+
+          {q.quiz && <QuizCard quiz={q.quiz} />}
+
+          {q.practiceTasks && q.practiceTasks.length > 0 && (
+            <div className="pt-3 border-t border-zinc-800/60 space-y-2">
+              <div className="text-xs font-bold text-zinc-200">
+                Practical Exercises &amp; Mini Tasks
+              </div>
+              <ul className="space-y-1.5">
+                {q.practiceTasks.map((task, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-zinc-300">
+                    <CheckCircle2 size={14} className="text-sky-400 mt-0.5 flex-shrink-0" />
+                    <span>
+                      <InlineFormattedText text={task} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Workbook Companion Guide View (from Master Guide PDF)
+// ─────────────────────────────────────────────────────────────────────────────
+const WorkbookGuideView = ({
+  showGujarati,
+  onOpenTrack,
+}: {
+  showGujarati: boolean;
+  onOpenTrack: (trackId: string) => void;
+}) => {
+  const [glossarySearch, setGlossarySearch] = useState("");
+  const [copiedIntro, setCopiedIntro] = useState(false);
+
+  const filteredGlossary = useMemo(() => {
+    const q = glossarySearch.trim().toLowerCase();
+    if (!q) return WORKBOOK_GLOSSARY;
+    return WORKBOOK_GLOSSARY.filter(
+      (g) =>
+        g.term.toLowerCase().includes(q) ||
+        g.meaning.toLowerCase().includes(q) ||
+        g.gujarati.toLowerCase().includes(q)
+    );
+  }, [glossarySearch]);
+
+  const copyIntro = () => {
+    navigator.clipboard.writeText(SELF_INTRO_TEMPLATE);
+    setCopiedIntro(true);
+    setTimeout(() => setCopiedIntro(false), 1800);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Study Rules & Daily Routine */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-3">
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <GraduationCap size={18} className="text-emerald-400" />
+            How to Study From Zero (Master Guide Rules)
+          </h2>
+          <ul className="space-y-2">
+            {WORKBOOK_STUDY_RULES.map((rule, i) => (
+              <li key={i} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                  {i + 1}
+                </span>
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-3">
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <Clock size={18} className="text-indigo-400" />
+            Daily 2-Hour Study Routine
+          </h2>
+          <div className="space-y-2">
+            {DAILY_TWO_HOUR_ROUTINE.map((block) => (
+              <div
+                key={block.label}
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-zinc-900/70 border border-zinc-800/80"
+              >
+                <div>
+                  <div className="text-xs font-bold text-white">{block.label}</div>
+                  <div className="text-[11px] text-zinc-400">{block.tip}</div>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/25 text-indigo-300 text-xs font-bold flex-shrink-0">
+                  {block.minutes} min
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 4-Step Interview Answer Framework */}
+      <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-4">
+        <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <MessageSquareQuote size={18} className="text-violet-400" />
+          4-Step Framework for Answering Any Interview Question
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {FOUR_STEP_ANSWER_FRAMEWORK.map((item) => (
+            <div
+              key={item.step}
+              className="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80 space-y-1.5"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wider text-violet-300">
+                Step {item.step}
+              </span>
+              <div className="text-sm font-bold text-white">{item.title}</div>
+              <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 30-Day Revision Plan */}
+      <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-4">
+        <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <Calendar size={18} className="text-amber-400" />
+          30-Day Beginner-to-Interview Revision Plan
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {THIRTY_DAY_REVISION_PLAN.map((plan) => (
+            <div
+              key={plan.days}
+              className="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80 flex flex-col justify-between gap-3"
+            >
+              <div>
+                <span className="text-xs font-bold text-amber-300">{plan.days}</span>
+                <p className="text-sm font-semibold text-white mt-1">{plan.focus}</p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {plan.roadmapIds.map((id) => {
+                  const topic = INTERVIEW_ROADMAP.find((t) => t.id === id);
+                  if (!topic) return null;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => onOpenTrack(id)}
+                      className="text-[11px] px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+                    >
+                      {topic.shortTitle} →
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Self-Intro Template + Final Readiness Checklist */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-bold text-white">Self-Introduction Template</h2>
+            <button
+              type="button"
+              onClick={copyIntro}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 hover:text-white cursor-pointer"
+            >
+              {copiedIntro ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+              {copiedIntro ? "Copied!" : "Copy"}
+            </button>
+          </div>
+          <pre className="p-4 rounded-xl bg-[#0d0d0f] border border-zinc-800 text-xs text-zinc-200 whitespace-pre-wrap leading-relaxed font-mono">
+            {SELF_INTRO_TEMPLATE}
+          </pre>
+        </div>
+
+        <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-3">
+          <h2 className="text-base font-bold text-white">Final Interview Readiness Checklist</h2>
+          <ul className="space-y-2">
+            {FINAL_READINESS_CHECKLIST.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-zinc-300">
+                <CheckCircle2 size={15} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Beginner Glossary */}
+      <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-white">
+            Beginner Glossary (Plain-English Dictionary)
+          </h2>
+          <div className="relative w-full sm:w-64">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <input
+              value={glossarySearch}
+              onChange={(e) => setGlossarySearch(e.target.value)}
+              placeholder="Search term..."
+              className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none focus:border-indigo-500/60"
+            />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {filteredGlossary.map((g) => (
+            <div
+              key={g.term}
+              className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/80 space-y-1"
+            >
+              <div className="text-sm font-bold text-indigo-300">{g.term}</div>
+              <p className="text-xs text-zinc-300 leading-relaxed">{g.meaning}</p>
+              {showGujarati && (
+                <p className="text-[11px] text-cyan-300 pt-0.5">{g.gujarati}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Official Documentation Links */}
+      <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-3">
+        <h2 className="text-base font-bold text-white">Official Documentation Links</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          {OFFICIAL_DOCS_LINKS.map((doc) => (
+            <a
+              key={doc.name}
+              href={doc.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl bg-zinc-900/70 border border-zinc-800/80 hover:border-indigo-500/50 transition-colors group"
+            >
+              <div className="flex items-center justify-between text-xs font-bold text-white group-hover:text-indigo-300">
+                <span>{doc.name}</span>
+                <ExternalLink size={12} />
+              </div>
+              <div className="text-[11px] text-zinc-400 mt-1">{doc.topic}</div>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
@@ -334,7 +673,9 @@ interface InterviewsModuleProps {
 
 export default function InterviewsModule({ initialSearch, initialTopicId }: InterviewsModuleProps) {
   const navigate = useNavigate();
-  const [viewMode, setViewMode] = useState<"roadmap" | "all">(initialTopicId ? "all" : "roadmap");
+  const [viewMode, setViewMode] = useState<"roadmap" | "all" | "guide">(
+    initialTopicId ? "all" : "roadmap"
+  );
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(initialTopicId || null);
   const [difficultyFilter, setDifficultyFilter] = useState<"all" | DifficultyLevel>("all");
   const [structuredOnly, setStructuredOnly] = useState(false);
@@ -380,7 +721,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
     }
   });
 
-  // Sync route param changes (deep links like /dashboard/interviews/react)
   useEffect(() => {
     if (initialTopicId) {
       setSelectedTopicId(initialTopicId);
@@ -390,7 +730,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
     }
   }, [initialTopicId, initialSearch]);
 
-  // Pull server-synced progress/bookmarks/notes when logged in
   useEffect(() => {
     let cancelled = false;
     api
@@ -401,29 +740,21 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
         if (rows.length === 0) return;
         setPreparedIds((prev) => {
           const next = new Set(prev);
-          for (const r of rows) {
-            if (r.isPrepared) next.add(r.questionId);
-          }
+          for (const r of rows) if (r.isPrepared) next.add(r.questionId);
           return next;
         });
         setBookmarkedIds((prev) => {
           const next = new Set(prev);
-          for (const r of rows) {
-            if (r.isBookmarked) next.add(r.questionId);
-          }
+          for (const r of rows) if (r.isBookmarked) next.add(r.questionId);
           return next;
         });
         setNotesById((prev) => {
           const next = { ...prev };
-          for (const r of rows) {
-            if (typeof r.note === "string" && r.note) next[r.questionId] = r.note;
-          }
+          for (const r of rows) if (typeof r.note === "string" && r.note) next[r.questionId] = r.note;
           return next;
         });
       })
-      .catch(() => {
-        // Offline / unseeded DB — fall back seamlessly to localStorage
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -441,9 +772,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
       const next = !prev;
       try {
         localStorage.setItem(GUJARATI_STORAGE_KEY, String(next));
-      } catch {
-        // ignore storage errors
-      }
+      } catch {}
       return next;
     });
   };
@@ -457,9 +786,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
       else next.delete(id);
       try {
         localStorage.setItem(PREPARED_STORAGE_KEY, JSON.stringify(Array.from(next)));
-      } catch {
-        // ignore storage errors
-      }
+      } catch {}
       api.put(`/modules/interview-progress/${encodeURIComponent(id)}`, { isPrepared }).catch(() => {});
       return next;
     });
@@ -474,9 +801,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
       else next.delete(id);
       try {
         localStorage.setItem(BOOKMARKED_STORAGE_KEY, JSON.stringify(Array.from(next)));
-      } catch {
-        // ignore storage errors
-      }
+      } catch {}
       api.put(`/modules/interview-progress/${encodeURIComponent(id)}`, { isBookmarked }).catch(() => {});
       return next;
     });
@@ -487,9 +812,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
       const next = { ...prev, [id]: note };
       try {
         localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore storage errors
-      }
+      } catch {}
       return next;
     });
   };
@@ -503,7 +826,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
     [selectedTopicId]
   );
 
-  // Per-topic stats for the 14 Roadmap cards
   const topicStats = useMemo(() => {
     const map = new Map<
       string,
@@ -546,6 +868,9 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
         q.gujaratiExplanation || "",
         q.realLifeExample || "",
         q.interviewAnswer || "",
+        ...(q.howItWorks || []),
+        ...(q.commonMistakes || []),
+        ...(q.practiceTasks || []),
         notesById[q._id] || "",
         ...(q.followUpQuestions || []),
       ]
@@ -554,7 +879,15 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
 
       return haystack.includes(query);
     });
-  }, [selectedTopicId, difficultyFilter, structuredOnly, bookmarkedOnly, bookmarkedIds, notesById, debouncedSearch]);
+  }, [
+    selectedTopicId,
+    difficultyFilter,
+    structuredOnly,
+    bookmarkedOnly,
+    bookmarkedIds,
+    notesById,
+    debouncedSearch,
+  ]);
 
   const handleSelectTopic = (topicId: string) => {
     setSelectedTopicId(topicId);
@@ -585,13 +918,13 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-3">
             <Sparkles size={13} />
-            <span>CodeVerse – Complete Interview Preparation Roadmap</span>
+            <span>Beginner-to-Interview Workbook · 10-Part Teacher Format</span>
           </div>
           <h1 className="text-3xl font-extrabold text-white bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
             Interview Questions
           </h1>
           <p className="text-zinc-400 mt-1.5 text-sm">
-            14 Beginner-to-Advanced tracks • 3 Difficulty Levels • 7-Part Structured Q&amp;A with Gujarati explanations &amp; quizzes.
+            14 tracks • 3 levels • Explained from zero with Simple English, Gujarati, Visual Flows, Common Mistakes &amp; Practice Tasks.
           </p>
         </div>
 
@@ -611,7 +944,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
               />
             </div>
             <p className="text-[11px] text-zinc-500 mt-1">
-              {totalStructured} interactive 7-part guides + {ALL_INTERVIEW_QUESTIONS.length - totalStructured} quick Q&amp;As
+              {totalStructured} full 10-part guides + {ALL_INTERVIEW_QUESTIONS.length - totalStructured} quick Q&amp;As
             </p>
           </div>
         </div>
@@ -619,7 +952,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
 
       {/* Controls Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        {/* View Switcher */}
         <div className="flex items-center gap-2 flex-wrap">
           <button
             type="button"
@@ -652,43 +984,61 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
 
           <button
             type="button"
+            onClick={() => {
+              setSelectedTopicId(null);
+              setViewMode("guide");
+            }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+              viewMode === "guide"
+                ? "bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20"
+                : "bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700"
+            }`}
+          >
+            <GraduationCap size={14} />
+            Workbook Guide &amp; Glossary
+          </button>
+
+          <button
+            type="button"
             onClick={toggleGujarati}
             className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
               showGujarati
                 ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-300"
                 : "bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-white"
             }`}
-            title="Show or hide Gujarati explanations"
           >
             <Languages size={14} />
             <span>ગુજરાતી {showGujarati ? "ON" : "OFF"}</span>
           </button>
         </div>
 
-        {/* Search bar */}
-        <div className="relative w-full md:w-80">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
-          <input
-            type="text"
-            placeholder="Search topic, question, Gujarati..."
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              if (e.target.value.trim() && viewMode === "roadmap") {
-                setViewMode("all");
-              }
-            }}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#18181b]/50 border border-zinc-800 focus:border-indigo-500/60 rounded-xl text-xs md:text-sm text-white focus:outline-none transition-all placeholder-zinc-500"
-          />
-        </div>
+        {viewMode !== "guide" && (
+          <div className="relative w-full md:w-72">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              placeholder="Search topic, question, Gujarati..."
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                if (e.target.value.trim() && viewMode === "roadmap") {
+                  setViewMode("all");
+                }
+              }}
+              className="w-full pl-10 pr-4 py-2.5 bg-[#18181b]/50 border border-zinc-800 focus:border-indigo-500/60 rounded-xl text-xs md:text-sm text-white focus:outline-none transition-all placeholder-zinc-500"
+            />
+          </div>
+        )}
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────────────
-          ROADMAP GRID VIEW (14 Ordered Topics)
-         ───────────────────────────────────────────────────────────────────── */}
+      {/* WORKBOOK GUIDE VIEW */}
+      {viewMode === "guide" && (
+        <WorkbookGuideView showGujarati={showGujarati} onOpenTrack={handleSelectTopic} />
+      )}
+
+      {/* ROADMAP GRID VIEW */}
       {viewMode === "roadmap" && !selectedTopicId && (
         <div className="space-y-6">
-          {/* 3 Difficulty Levels Legend */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {(["easy", "medium", "hard"] as DifficultyLevel[]).map((lvl) => {
               const meta = DIFFICULTY_LEVELS[lvl];
@@ -704,7 +1054,9 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                   className="text-left p-4 rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 hover:border-zinc-700 transition-all flex items-center justify-between gap-3 cursor-pointer"
                 >
                   <div>
-                    <span className={`inline-block text-[11px] px-2 py-0.5 rounded-md border font-bold uppercase tracking-wider ${meta.badgeClass}`}>
+                    <span
+                      className={`inline-block text-[11px] px-2 py-0.5 rounded-md border font-bold uppercase tracking-wider ${meta.badgeClass}`}
+                    >
                       {meta.label}
                     </span>
                     <p className="text-xs text-zinc-400 mt-1.5 flex items-center gap-1.5">
@@ -721,7 +1073,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
             })}
           </div>
 
-          {/* 14 Topic Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {INTERVIEW_ROADMAP.map((topic) => {
               const st = topicStats.get(topic.id) || {
@@ -756,11 +1107,8 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                     <h3 className="font-bold text-white text-base group-hover:text-indigo-200 transition-colors">
                       {topic.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                      {topic.subtitle}
-                    </p>
+                    <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{topic.subtitle}</p>
 
-                    {/* Preview Subtopics */}
                     <div className="flex flex-wrap gap-1.5 mt-3.5">
                       {topic.subtopics.slice(0, 3).map((sub) => (
                         <span
@@ -778,7 +1126,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                     </div>
                   </div>
 
-                  {/* Level badges + Progress */}
                   <div className="space-y-2.5 pt-3 border-t border-zinc-800/70">
                     <div className="flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-1.5">
@@ -800,7 +1147,9 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
 
                     <div>
                       <div className="flex justify-between text-[10.5px] text-zinc-500 mb-1">
-                        <span>{st.prepared}/{st.total} prepared</span>
+                        <span>
+                          {st.prepared}/{st.total} prepared
+                        </span>
                         <span>{pct}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
@@ -818,12 +1167,9 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
         </div>
       )}
 
-      {/* ─────────────────────────────────────────────────────────────────────
-          QUESTIONS LIST VIEW (Selected Topic or All Questions)
-         ───────────────────────────────────────────────────────────────────── */}
-      {(viewMode === "all" || selectedTopicId) && (
+      {/* QUESTIONS LIST VIEW */}
+      {(viewMode === "all" || selectedTopicId) && viewMode !== "guide" && (
         <div className="space-y-5">
-          {/* Selected Topic Header & Syllabus Checklist */}
           {selectedTopic && (
             <div className="rounded-2xl bg-[#18181b]/45 border border-zinc-800/80 p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -855,7 +1201,9 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer self-start sm:self-center"
                 >
                   <ListChecks size={14} />
-                  <span>{showSyllabus ? "Hide" : "Show"} Syllabus ({selectedTopic.subtopics.length})</span>
+                  <span>
+                    {showSyllabus ? "Hide" : "Show"} Syllabus ({selectedTopic.subtopics.length})
+                  </span>
                 </button>
               </div>
 
@@ -883,9 +1231,8 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
             </div>
           )}
 
-          {/* Filters Strip: Topic Pills (when browsing All) + Difficulty Levels + 7-Part Filter */}
+          {/* Filters Strip */}
           <div className="flex flex-col gap-3 pb-3 border-b border-zinc-800/60">
-            {/* 3 Difficulty Levels */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -939,11 +1286,10 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                 }`}
               >
                 <Sparkles size={13} />
-                7-Part Guides Only
+                10-Part Guides Only
               </button>
             </div>
 
-            {/* Quick topic chips when viewing All Questions */}
             {!selectedTopicId && (
               <div className="flex flex-wrap gap-1.5">
                 {INTERVIEW_ROADMAP.map((topic) => (
@@ -960,7 +1306,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
             )}
           </div>
 
-          {/* Count + Reset */}
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>
               Showing <strong className="text-white">{filteredQuestions.length}</strong> question
@@ -988,7 +1333,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
             )}
           </div>
 
-          {/* Accordion List */}
           <div className="space-y-3.5">
             {filteredQuestions.map((q) => {
               const isExpanded = expandedId === q._id;
@@ -1004,7 +1348,6 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                       : "bg-[#18181b]/35 border-zinc-800/80 hover:border-zinc-700/70"
                   }`}
                 >
-                  {/* Question Header */}
                   <div
                     onClick={() => setExpandedId(isExpanded ? null : q._id)}
                     className="p-5 flex items-start justify-between gap-4 cursor-pointer select-none"
@@ -1039,7 +1382,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                           {q.isStructured && (
                             <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-300 font-semibold">
                               <Sparkles size={11} />
-                              7-Part Guide
+                              10-Part Guide
                             </span>
                           )}
                           {q.subtopic && (
@@ -1062,7 +1405,10 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                             : "bg-zinc-900/80 border-zinc-800/70 text-zinc-500 hover:text-amber-300"
                         }`}
                       >
-                        <Bookmark size={15} fill={bookmarkedIds.has(q._id) ? "currentColor" : "none"} />
+                        <Bookmark
+                          size={15}
+                          fill={bookmarkedIds.has(q._id) ? "currentColor" : "none"}
+                        />
                       </button>
                       <div className="text-zinc-400 bg-zinc-900/80 p-2 rounded-xl border border-zinc-800/70 hover:text-white transition-colors">
                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -1070,11 +1416,10 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                     </div>
                   </div>
 
-                  {/* Expanded Answer Body */}
                   {isExpanded && (
                     <div className="px-5 pb-5 pt-4 border-t border-zinc-800/70 bg-zinc-950/30 space-y-4">
                       {q.isStructured ? (
-                        <StructuredAnswer q={q} showGujarati={showGujarati} />
+                        <TenPartAnswer q={q} showGujarati={showGujarati} />
                       ) : (
                         <div className="flex items-start gap-3">
                           <Sparkles size={16} className="text-amber-400/80 mt-1 flex-shrink-0" />
@@ -1095,7 +1440,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                           value={notesById[q._id] || ""}
                           onChange={(e) => updateNote(q._id, e.target.value)}
                           onBlur={(e) => saveNoteToServer(q._id, e.target.value)}
-                          placeholder="Write your own shortcut, project example, or reminder for this question..."
+                          placeholder="Write your own shortcut, project example, or mistake reminder..."
                           className="w-full px-3 py-2 rounded-lg bg-zinc-950/70 border border-zinc-800 focus:border-indigo-500/50 text-xs text-zinc-200 placeholder-zinc-600 outline-none resize-y"
                         />
                       </div>
@@ -1104,7 +1449,7 @@ export default function InterviewsModule({ initialSearch, initialTopicId }: Inte
                         <span className="text-[11px] text-zinc-500">
                           {isPrepared
                             ? "You marked this question as prepared."
-                            : "Review and mark prepared to track your progress."}
+                            : "Review all 10 steps and mark prepared to track your progress."}
                         </span>
                         <button
                           type="button"

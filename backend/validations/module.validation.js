@@ -57,7 +57,11 @@ export const moduleResourceBodyValidation = [
   body("realLifeExample").optional().isString(),
   body("interviewAnswer").optional().isString(),
   body("practicalExample").optional().isString(),
+  body("visualExplanation").optional().isObject(),
+  body("howItWorks").optional().isArray(),
   body("followUpQuestions").optional().isArray(),
+  body("commonMistakes").optional().isArray(),
+  body("practiceTasks").optional().isArray(),
   body("isStructured").optional().isBoolean(),
   body("command")
     .if(param("resource").equals("git-commands"))
