@@ -1,7 +1,10 @@
-import { lazy, Suspense, useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Suspense, useState, useEffect, useMemo, useCallback } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/shared/store/auth.store";
 import { api } from "@/shared/api/api";
+import { ALL_INTERVIEW_QUESTIONS, INTERVIEW_ROADMAP } from "@/entities/interview";
+import { staticCourses, staticTopics, staticRevisions } from "@/shared/data/staticData";
+import { DashboardContext, type DashboardSearchTarget } from "./dashboard-context";
 import toast from "react-hot-toast";
 import {
   LogOut,
@@ -17,414 +20,560 @@ import {
   TrendingUp,
   Menu,
   Search,
-  X
+  X,
+  LayoutDashboard,
+  Target,
+  Code2,
+  Sun,
+  Moon,
+  Command,
 } from "lucide-react";
 
-// Module views
-const CoursesModule = lazy(() => import("./modules/courses"));
-const RevisionsModule = lazy(() => import("./modules/revisions"));
-const InterviewsModule = lazy(() => import("./modules/interviews"));
-const GitModule = lazy(() => import("./modules/git"));
-const MernSetupModule = lazy(() => import("./modules/mern-setup"));
-const DeploymentModule = lazy(() => import("./modules/deployment"));
-const PdfsModule = lazy(() => import("./modules/pdfs"));
-const YoutubeModule = lazy(() => import("./modules/youtube"));
-const ResumeModule = lazy(() => import("./modules/resume"));
-const AdminModule = lazy(() => import("./modules/admin"));
-
-type Tab =
-  | "courses"
-  | "revisions"
-  | "interviews"
-  | "git"
-  | "mern-setup"
-  | "deployment"
-  | "pdfs"
-  | "youtube"
-  | "resume"
-  | "admin";
-
-interface SearchItem {
-  id: string;
-  title: string;
+interface SearchItem extends DashboardSearchTarget {
   subtitle: string;
-  tab: Tab;
-  kind: string;
+  path: string;
 }
 
-const getText = (value: unknown) => {
-  return typeof value === "string" ? value : "";
-};
+const THEME_STORAGE_KEY = "codeverse_theme";
 
-export default function DashboardPage() {
+const getText = (value: unknown) => (typeof value === "string" ? value : "");
+
+export default function DashboardLayout() {
   const navigate = useNavigate();
   const { logout, user, token } = useAuthStore();
-  const [activeTab, setActiveTab] = useState<Tab>("courses");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState("");
-  const [searchItems, setSearchItems] = useState<SearchItem[]>([]);
-  const [selectedSearchItem, setSelectedSearchItem] =
-    useState<SearchItem | null>(null);
+  const [apiSearchItems, setApiSearchItems] = useState<SearchItem[]>([]);
+  const [searchTarget, setSearchTarget] = useState<DashboardSearchTarget | null>(null);
 
-  // Guard: if not authenticated, redirect to login
-  useEffect(() => {
-    if (!token) {
-      navigate("/login");
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
     }
-  }, [token, navigate]);
+  });
 
   useEffect(() => {
-    if (!token) return;
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
-    const loadSearchIndex = async () => {
-      try {
-        const [
-          coursesResponse,
-          topicsResponse,
-          revisionsResponse,
-          interviewsResponse,
-          gitResponse,
-          pdfsResponse,
-          videosResponse,
-        ] = await Promise.all([
-          api.get("/courses"),
-          api.get("/course-topics"),
-          api.get("/modules/revisions"),
-          api.get("/modules/interviews"),
-          api.get("/modules/git-commands"),
-          api.get("/modules/pdfs"),
-          api.get("/modules/videos"),
-        ]);
-
-        const courses = coursesResponse.data.data || [];
-        const topics = topicsResponse.data.data || [];
-        const revisions = revisionsResponse.data.data || [];
-        const interviews = interviewsResponse.data.data || [];
-        const gitCommands = gitResponse.data.data || [];
-        const pdfs = pdfsResponse.data.data || [];
-        const videos = videosResponse.data.data || [];
-
-        setSearchItems([
-          ...courses.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.title),
-            subtitle: "Course",
-            tab: "courses" as Tab,
-            kind: "course",
-          })),
-          ...topics.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.title),
-            subtitle: "Course topic",
-            tab: "courses" as Tab,
-            kind: "topic",
-          })),
-          ...revisions.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.title),
-            subtitle: `Revision - ${getText(item.category)}`,
-            tab: "revisions" as Tab,
-            kind: "revision",
-          })),
-          ...interviews.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.question),
-            subtitle: `Interview - ${getText(item.category)}`,
-            tab: "interviews" as Tab,
-            kind: "interview",
-          })),
-          ...gitCommands.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.command),
-            subtitle: `Git - ${getText(item.category)}`,
-            tab: "git" as Tab,
-            kind: "git-command",
-          })),
-          ...pdfs.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.title),
-            subtitle: `PDF - ${getText(item.category)}`,
-            tab: "pdfs" as Tab,
-            kind: "pdf",
-          })),
-          ...videos.map((item: Record<string, unknown>) => ({
-            id: getText(item._id),
-            title: getText(item.title),
-            subtitle: `Video - ${getText(item.playlistName)}`,
-            tab: "youtube" as Tab,
-            kind: "video",
-          })),
-        ]);
-      } catch {
-        setSearchItems([]);
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setPaletteOpen(false);
       }
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
-    loadSearchIndex();
+  // Load dynamic search items from API (gracefully supplements static index)
+  useEffect(() => {
+    if (!token) return;
+    let cancelled = false;
+
+    const loadApiIndex = async () => {
+      const results = await Promise.allSettled([
+        api.get("/modules/git-commands"),
+        api.get("/modules/pdfs"),
+        api.get("/modules/videos"),
+      ]);
+      if (cancelled) return;
+
+      const items: SearchItem[] = [];
+      if (results[0].status === "fulfilled") {
+        const list = results[0].value.data.data || [];
+        for (const item of Array.isArray(list) ? list : []) {
+          items.push({
+            id: getText(item._id),
+            title: getText(item.command),
+            subtitle: `Git · ${getText(item.category)}`,
+            path: "/dashboard/git",
+            kind: "git-command",
+          });
+        }
+      }
+      if (results[1].status === "fulfilled") {
+        const list = results[1].value.data.data || [];
+        for (const item of Array.isArray(list) ? list : []) {
+          items.push({
+            id: getText(item._id),
+            title: getText(item.title),
+            subtitle: `PDF · ${getText(item.category)}`,
+            path: "/dashboard/pdfs",
+            kind: "pdf",
+          });
+        }
+      }
+      if (results[2].status === "fulfilled") {
+        const list = results[2].value.data.data || [];
+        for (const item of Array.isArray(list) ? list : []) {
+          items.push({
+            id: getText(item._id),
+            title: getText(item.title),
+            subtitle: `Video · ${getText(item.playlistName)}`,
+            path: "/dashboard/youtube",
+            kind: "video",
+          });
+        }
+      }
+      setApiSearchItems(items);
+    };
+
+    loadApiIndex();
+    return () => {
+      cancelled = true;
+    };
   }, [token]);
+
+  const staticSearchItems = useMemo<SearchItem[]>(() => {
+    return [
+      ...INTERVIEW_ROADMAP.map((topic) => ({
+        id: topic.id,
+        title: `${topic.order}. ${topic.title}`,
+        subtitle: `Interview Track · ${topic.subtopics.length} subtopics`,
+        path: `/dashboard/interviews/${topic.id}`,
+        kind: "roadmap-topic",
+      })),
+      ...ALL_INTERVIEW_QUESTIONS.map((q) => ({
+        id: q._id,
+        title: q.question,
+        subtitle: `Interview · ${q.category}`,
+        path: `/dashboard/interviews/${q.roadmapId}`,
+        kind: "interview",
+      })),
+      ...staticCourses.map((c) => ({
+        id: c._id,
+        title: c.title,
+        subtitle: "Course",
+        path: "/dashboard/courses",
+        kind: "course",
+      })),
+      ...staticTopics.map((t) => ({
+        id: t._id,
+        title: t.title,
+        subtitle: `Course Topic · ${t.course.title}`,
+        path: "/dashboard/courses",
+        kind: "topic",
+      })),
+      ...staticRevisions.map((r) => ({
+        id: r._id,
+        title: r.title,
+        subtitle: `Revision · ${r.category}`,
+        path: "/dashboard/revisions",
+        kind: "revision",
+      })),
+    ];
+  }, []);
 
   const filteredSearchItems = useMemo(() => {
     const query = quickSearch.trim().toLowerCase();
+    const pool = [...staticSearchItems, ...apiSearchItems];
+    if (!query) return pool.slice(0, 8);
+    return pool
+      .filter((item) => `${item.title} ${item.subtitle}`.toLowerCase().includes(query))
+      .slice(0, 10);
+  }, [quickSearch, staticSearchItems, apiSearchItems]);
 
-    if (!query) return [];
+  const openSearchItem = useCallback(
+    (item: SearchItem) => {
+      setSearchTarget(
+        item.kind === "roadmap-topic" ? null : { id: item.id, title: item.title, kind: item.kind }
+      );
+      navigate(item.path);
+      setQuickSearch("");
+      setPaletteOpen(false);
+      setMobileMenuOpen(false);
+    },
+    [navigate]
+  );
 
-    return searchItems
-      .filter((item) =>
-        `${item.title} ${item.subtitle}`.toLowerCase().includes(query)
-      )
-      .slice(0, 8);
-  }, [quickSearch, searchItems]);
-
-  const openSearchItem = (item: SearchItem) => {
-    setActiveTab(item.tab);
-    setSelectedSearchItem(item);
-    setQuickSearch("");
-    setMobileMenuOpen(false);
-  };
-
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await api.post("/auth/logout");
+    } catch {
+      // clear local state regardless
+    }
     logout();
     toast.success("Logged out successfully");
     navigate("/login");
   };
 
   const navItems = [
-    { id: "courses", label: "Learning Tracker", icon: BookOpen },
-    { id: "revisions", label: "Quick Revisions", icon: Zap },
-    { id: "interviews", label: "Interview Q&A", icon: HelpCircle },
-    { id: "git", label: "Git Commands", icon: Terminal },
-    { id: "mern-setup", label: "MERN Setup", icon: FileCode2 },
-    { id: "deployment", label: "Deployment Guides", icon: Server },
-    { id: "pdfs", label: "PDF Downloads", icon: FileText },
-    { id: "youtube", label: "YouTube Playlists", icon: Video },
-    { id: "resume", label: "Resume Builder", icon: Award },
+    { to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
+    { to: "/dashboard/interviews", label: "Interview Q&A", icon: HelpCircle },
+    { to: "/dashboard/quiz", label: "Quiz Arena", icon: Target },
+    { to: "/dashboard/playground", label: "JS Playground", icon: Code2 },
+    { to: "/dashboard/courses", label: "Learning Tracker", icon: BookOpen },
+    { to: "/dashboard/revisions", label: "Quick Revisions", icon: Zap },
+    { to: "/dashboard/git", label: "Git Commands", icon: Terminal },
+    { to: "/dashboard/mern-setup", label: "MERN Setup", icon: FileCode2 },
+    { to: "/dashboard/deployment", label: "Deployment Guides", icon: Server },
+    { to: "/dashboard/pdfs", label: "PDF Downloads", icon: FileText },
+    { to: "/dashboard/youtube", label: "YouTube Playlists", icon: Video },
+    { to: "/dashboard/resume", label: "Resume Builder", icon: Award },
   ];
 
-  const renderQuickSearchBox = () => (
-    <div className="relative">
-      <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
-      <input
-        value={quickSearch}
-        onChange={(event) => setQuickSearch(event.target.value)}
-        placeholder="Search references..."
-        className="w-full rounded-xl border border-zinc-800 bg-zinc-950/60 py-2.5 pl-9 pr-3 text-xs text-white outline-none transition focus:border-indigo-500/60"
-      />
-
-      {filteredSearchItems.length > 0 && (
-        <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl">
-          {filteredSearchItems.map((item) => (
-            <button
-              key={`${item.tab}-${item.id}`}
-              onClick={() => openSearchItem(item)}
-              className="block w-full border-b border-zinc-900 px-3 py-2.5 text-left last:border-b-0 hover:bg-zinc-900"
-            >
-              <span className="block truncate text-xs font-semibold text-white">
-                {item.title}
-              </span>
-              <span className="mt-0.5 block truncate text-[10px] text-zinc-500">
-                {item.subtitle}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-
-  // Admin tab is only visible to admin users
   if (user?.role === "admin") {
-    navItems.push({ id: "admin", label: "Admin Analytics", icon: TrendingUp });
+    navItems.push({ to: "/dashboard/admin", label: "Admin Analytics", icon: TrendingUp });
   }
 
-  const renderActiveModule = () => {
-    switch (activeTab) {
-      case "courses":
-        return <CoursesModule searchTarget={selectedSearchItem} />;
-      case "revisions":
-        return <RevisionsModule initialSearch={selectedSearchItem?.title} />;
-      case "interviews":
-        return <InterviewsModule initialSearch={selectedSearchItem?.title} />;
-      case "git":
-        return <GitModule initialSearch={selectedSearchItem?.title} />;
-      case "mern-setup":
-        return <MernSetupModule />;
-      case "deployment":
-        return <DeploymentModule />;
-      case "pdfs":
-        return <PdfsModule initialSearch={selectedSearchItem?.title} />;
-      case "youtube":
+  const contextValue = useMemo(
+    () => ({
+      searchTarget,
+      clearSearchTarget: () => setSearchTarget(null),
+      openCommandPalette: () => setPaletteOpen(true),
+    }),
+    [searchTarget]
+  );
+
+  const renderNavLinks = (onItemClick?: () => void) => (
+    <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+      {navItems.map((item) => {
+        const Icon = item.icon;
         return (
-          <YoutubeModule
-            activeVideoId={selectedSearchItem?.id}
-            initialSearch={selectedSearchItem?.title}
-          />
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            onClick={() => {
+              setSearchTarget(null);
+              onItemClick?.();
+            }}
+            className={({ isActive }) =>
+              `w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                isActive
+                  ? "bg-indigo-600 border border-indigo-500 text-white shadow-lg shadow-indigo-600/20"
+                  : theme === "dark"
+                  ? "text-zinc-400 hover:text-white hover:bg-zinc-900/60 border border-transparent"
+                  : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 border border-transparent"
+              }`
+            }
+          >
+            <Icon size={16} />
+            <span>{item.label}</span>
+          </NavLink>
         );
-      case "resume":
-        return <ResumeModule />;
-      case "admin":
-        return <AdminModule />;
-      default:
-        return <CoursesModule searchTarget={selectedSearchItem} />;
-    }
-  };
+      })}
+    </nav>
+  );
+
+  const isDark = theme === "dark";
 
   return (
-    <div className="relative min-h-screen bg-[#09090b] text-[#fafafa] font-sans flex overflow-hidden">
-      {/* Background Gradients */}
-      <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-violet-500/5 blur-[120px] pointer-events-none" />
+    <DashboardContext.Provider value={contextValue}>
+      <div
+        className={`relative min-h-screen font-sans flex overflow-hidden transition-colors ${
+          isDark ? "bg-[#09090b] text-[#fafafa]" : "bg-zinc-50 text-zinc-900"
+        }`}
+      >
+        {/* Background Gradients */}
+        {isDark && (
+          <>
+            <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-violet-500/5 blur-[120px] pointer-events-none" />
+          </>
+        )}
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col w-64 bg-[#09090b]/80 border-r border-[#27272a]/60 backdrop-blur-md z-30 h-screen sticky top-0 flex-shrink-0">
-        <div className="h-16 flex items-center px-6 border-b border-[#27272a]/40 space-x-2.5">
-          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 font-bold text-sm">
-            CV
-          </span>
-          <span className="font-extrabold tracking-wide bg-gradient-to-r from-[#fafafa] to-[#a1a1aa] bg-clip-text text-transparent">
-            CodeVerse
-          </span>
-        </div>
+        {/* Desktop Sidebar */}
+        <aside
+          className={`hidden md:flex flex-col w-64 border-r backdrop-blur-md z-30 h-screen sticky top-0 flex-shrink-0 ${
+            isDark
+              ? "bg-[#09090b]/85 border-zinc-800/70"
+              : "bg-white/90 border-zinc-200"
+          }`}
+        >
+          <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-800/40">
+            <NavLink to="/" className="flex items-center space-x-2.5">
+              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold text-sm">
+                CV
+              </span>
+              <span className="font-extrabold tracking-wide">CodeVerse</span>
+            </NavLink>
 
-        <div className="px-4 pt-4">
-          {renderQuickSearchBox()}
-        </div>
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+              title={`Switch to ${isDark ? "light" : "dark"} mode`}
+              className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                isDark
+                  ? "border-zinc-800 text-zinc-400 hover:text-amber-300 hover:bg-zinc-900"
+                  : "border-zinc-200 text-zinc-600 hover:bg-zinc-100"
+              }`}
+            >
+              {isDark ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
+          </div>
 
-        {/* Sidebar Nav Links */}
-        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  setActiveTab(item.id as Tab);
-                  setSelectedSearchItem(null);
-                }}
-                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-indigo-600 border border-indigo-500 text-white shadow-lg shadow-indigo-600/20"
-                    : "text-[#a1a1aa] hover:text-white hover:bg-[#18181b]/40 border border-transparent"
+          {/* Cmd+K Search Trigger */}
+          <div className="px-4 pt-4">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                isDark
+                  ? "bg-zinc-950/70 border-zinc-800 text-zinc-400 hover:border-indigo-500/50 hover:text-zinc-200"
+                  : "bg-zinc-100 border-zinc-200 text-zinc-600 hover:border-indigo-400 hover:text-zinc-900"
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <Search size={14} />
+                <span>Quick Search...</span>
+              </span>
+              <span
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                  isDark
+                    ? "bg-zinc-800/70 border-zinc-700/60 text-zinc-400"
+                    : "bg-white border-zinc-300 text-zinc-600 shadow-xs"
                 }`}
               >
-                <Icon size={16} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* User profile details & Logout */}
-        <div className="p-4 border-t border-[#27272a]/40 bg-zinc-950/20 flex flex-col space-y-3">
-          <div className="px-2">
-            <span className="text-xs font-bold text-white block truncate">{user?.name || "User"}</span>
-            <span className="text-[10px] text-zinc-500 block truncate">{user?.email}</span>
+                <Command size={10} />K
+              </span>
+            </button>
           </div>
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center space-x-2 px-4 py-2.5 border border-[#27272a] hover:border-rose-500/50 hover:bg-rose-950/20 text-xs text-[#a1a1aa] hover:text-rose-400 rounded-xl transition-all cursor-pointer"
+
+          {renderNavLinks()}
+
+          {/* User Profile & Logout */}
+          <div
+            className={`p-4 border-t flex flex-col space-y-3 ${
+              isDark ? "border-zinc-800/60 bg-zinc-950/30" : "border-zinc-200 bg-zinc-50"
+            }`}
           >
-            <LogOut size={14} />
-            <span>Sign Out</span>
-          </button>
-        </div>
-      </aside>
-
-      {/* Mobile Header Menu Bar */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
-        <header className="md:hidden sticky top-0 z-40 w-full border-b border-[#27272a]/60 bg-[#09090b]/80 backdrop-blur-md h-16 flex items-center justify-between px-6">
-          <div className="flex items-center space-x-2">
-            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 font-bold text-xs">
-              CV
-            </span>
-            <span className="font-extrabold tracking-wide text-white text-sm">
-              CodeVerse
-            </span>
+            <div className="px-2">
+              <span className="text-xs font-bold block truncate">{user?.name || "Developer"}</span>
+              <span className="text-[10px] text-zinc-500 block truncate">{user?.email}</span>
+            </div>
+            <button
+              onClick={handleLogout}
+              className={`w-full flex items-center justify-center space-x-2 px-4 py-2 border text-xs rounded-xl transition-all cursor-pointer font-medium ${
+                isDark
+                  ? "border-zinc-800 hover:border-rose-500/50 hover:bg-rose-950/20 text-zinc-400 hover:text-rose-400"
+                  : "border-zinc-300 bg-white hover:border-rose-400 hover:bg-rose-50 text-zinc-700 hover:text-rose-600"
+              }`}
+            >
+              <LogOut size={14} />
+              <span>Sign Out</span>
+            </button>
           </div>
+        </aside>
 
-          <div className="mx-4 hidden flex-1 sm:block">
-            {renderQuickSearchBox()}
-          </div>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 border border-[#27272a] rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer"
+        {/* Main Column */}
+        <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+          {/* Mobile Header */}
+          <header
+            className={`md:hidden sticky top-0 z-40 w-full border-b backdrop-blur-md h-16 flex items-center justify-between px-4 ${
+              isDark ? "border-zinc-800/60 bg-[#09090b]/85" : "border-zinc-200 bg-white/90"
+            }`}
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </header>
+            <NavLink to="/dashboard" className="flex items-center space-x-2">
+              <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-600/15 border border-indigo-500/30 text-indigo-400 font-bold text-xs">
+                CV
+              </span>
+              <span className="font-extrabold tracking-wide text-sm">CodeVerse</span>
+            </NavLink>
 
-        {/* Mobile Navigation Drawer overlay */}
-        {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-50 bg-[#09090b]/95 flex flex-col p-6 space-y-6">
-            <div className="flex justify-between items-center">
-              <span className="font-extrabold text-white text-lg">Menu</span>
+            <div className="flex items-center gap-2">
               <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 border border-[#27272a] rounded-lg text-zinc-400 hover:text-white cursor-pointer"
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                className="p-2 border border-zinc-800 rounded-lg text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Open quick search"
               >
-                <X size={20} />
+                <Search size={17} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+                className="p-2 border border-zinc-800 rounded-lg text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Toggle theme"
+              >
+                {isDark ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="p-2 border border-zinc-800 rounded-lg text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
             </div>
+          </header>
 
-            <nav className="flex-1 space-y-2 overflow-y-auto">
-              <div className="mb-4">
-                {renderQuickSearchBox()}
+          {/* Mobile Drawer */}
+          {mobileMenuOpen && (
+            <div
+              className={`md:hidden fixed inset-0 z-50 flex flex-col p-5 space-y-4 ${
+                isDark ? "bg-[#09090b]/95" : "bg-white"
+              }`}
+            >
+              <div className="flex justify-between items-center">
+                <span className={`font-extrabold text-lg ${isDark ? "text-white" : "text-zinc-900"}`}>
+                  CodeVerse Menu
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`p-1.5 border rounded-lg cursor-pointer ${
+                    isDark
+                      ? "border-zinc-800 text-zinc-400 hover:text-white"
+                      : "border-zinc-300 text-zinc-600 hover:text-zinc-900"
+                  }`}
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              {renderNavLinks(() => setMobileMenuOpen(false))}
+              <div className={`border-t pt-4 space-y-3 ${isDark ? "border-zinc-800" : "border-zinc-200"}`}>
+                <div className="px-2">
+                  <span className={`text-sm font-bold block ${isDark ? "text-white" : "text-zinc-900"}`}>
+                    {user?.name}
+                  </span>
+                  <span className="text-xs text-zinc-500 block truncate">{user?.email}</span>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className={`w-full flex items-center justify-center space-x-2 px-4 py-3 border rounded-xl cursor-pointer font-medium ${
+                    isDark
+                      ? "border-zinc-800 text-zinc-400 hover:text-rose-400"
+                      : "border-zinc-300 text-zinc-700 hover:text-rose-600 hover:bg-rose-50"
+                  }`}
+                >
+                  <LogOut size={16} />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Active Route Module */}
+          <main className="flex-1 overflow-y-auto px-5 py-7 md:p-9 max-w-7xl w-full mx-auto">
+            <Suspense
+              fallback={
+                <div className="space-y-4 animate-pulse">
+                  <div className="h-8 w-56 rounded-xl bg-zinc-800/60" />
+                  <div className="h-4 w-96 max-w-full rounded-lg bg-zinc-800/40" />
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                    <div className="h-32 rounded-2xl bg-zinc-800/40" />
+                    <div className="h-32 rounded-2xl bg-zinc-800/40" />
+                    <div className="h-32 rounded-2xl bg-zinc-800/40" />
+                  </div>
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
+          </main>
+        </div>
+
+        {/* Command Palette Modal (Cmd/Ctrl + K) */}
+        {paletteOpen && (
+          <div
+            onClick={() => setPaletteOpen(false)}
+            className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={`w-full max-w-xl rounded-2xl border shadow-2xl overflow-hidden ${
+                isDark
+                  ? "border-zinc-800 bg-[#111114]"
+                  : "border-zinc-200 bg-white"
+              }`}
+            >
+              <div
+                className={`flex items-center gap-3 px-4 py-3.5 border-b ${
+                  isDark ? "border-zinc-800" : "border-zinc-200"
+                }`}
+              >
+                <Search size={18} className="text-indigo-500 flex-shrink-0" />
+                <input
+                  autoFocus
+                  value={quickSearch}
+                  onChange={(e) => setQuickSearch(e.target.value)}
+                  placeholder="Jump to any track, interview Q&A, course, or Git command..."
+                  className={`flex-1 bg-transparent text-sm outline-none ${
+                    isDark
+                      ? "text-white placeholder-zinc-500"
+                      : "text-zinc-900 placeholder-zinc-400"
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setPaletteOpen(false)}
+                  className={`text-[11px] px-2 py-0.5 rounded border cursor-pointer ${
+                    isDark
+                      ? "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white"
+                      : "bg-zinc-100 border-zinc-300 text-zinc-600 hover:text-zinc-900"
+                  }`}
+                >
+                  ESC
+                </button>
               </div>
 
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
+              <div
+                className={`max-h-96 overflow-y-auto divide-y ${
+                  isDark ? "divide-zinc-800/60" : "divide-zinc-200"
+                }`}
+              >
+                {filteredSearchItems.map((item) => (
                   <button
-                    key={item.id}
-                    onClick={() => {
-                      setActiveTab(item.id as Tab);
-                      setSelectedSearchItem(null);
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-indigo-600 text-white"
-                        : "text-[#a1a1aa] hover:text-white hover:bg-[#18181b]/40"
+                    key={`${item.kind}-${item.id}`}
+                    type="button"
+                    onClick={() => openSearchItem(item)}
+                    className={`w-full px-4 py-3 text-left transition-colors flex items-center justify-between gap-3 cursor-pointer ${
+                      isDark ? "hover:bg-indigo-600/15" : "hover:bg-indigo-50"
                     }`}
                   >
-                    <Icon size={18} />
-                    <span>{item.label}</span>
+                    <div className="min-w-0">
+                      <span
+                        className={`block truncate text-sm font-semibold ${
+                          isDark ? "text-white" : "text-zinc-900"
+                        }`}
+                      >
+                        {item.title}
+                      </span>
+                      <span
+                        className={`block truncate text-xs mt-0.5 ${
+                          isDark ? "text-zinc-400" : "text-zinc-500"
+                        }`}
+                      >
+                        {item.subtitle}
+                      </span>
+                    </div>
+                    <span
+                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md border flex-shrink-0 ${
+                        isDark
+                          ? "bg-zinc-900 border-zinc-800 text-zinc-400"
+                          : "bg-zinc-100 border-zinc-200 text-zinc-600"
+                      }`}
+                    >
+                      {item.kind}
+                    </span>
                   </button>
-                );
-              })}
-            </nav>
-
-            <div className="border-t border-zinc-800 pt-4 space-y-4">
-              <div className="px-2">
-                <span className="text-sm font-bold text-white block">{user?.name}</span>
-                <span className="text-xs text-zinc-500 block truncate mt-0.5">{user?.email}</span>
+                ))}
+                {filteredSearchItems.length === 0 && (
+                  <div className="py-10 text-center text-sm text-zinc-500">
+                    No matching items found.
+                  </div>
+                )}
               </div>
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center justify-center space-x-2 px-4 py-3 border border-[#27272a] text-zinc-400 hover:text-rose-400 rounded-xl cursor-pointer"
-              >
-                <LogOut size={16} />
-                <span>Sign Out</span>
-              </button>
             </div>
           </div>
         )}
-
-        {/* Main Dashboard Panel Page Content */}
-        <main className="flex-1 overflow-y-auto px-6 py-8 md:p-10 max-w-7xl w-full mx-auto">
-          <Suspense
-            fallback={
-              <div className="flex min-h-[360px] items-center justify-center">
-                <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-500/30 border-t-indigo-500" />
-              </div>
-            }
-          >
-            {renderActiveModule()}
-          </Suspense>
-        </main>
       </div>
-    </div>
+    </DashboardContext.Provider>
   );
 }

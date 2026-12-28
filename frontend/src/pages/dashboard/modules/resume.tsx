@@ -74,10 +74,23 @@ export default function ResumeModule() {
     }
   }, []);
 
-  // Save to localStorage when resumes state changes
+  // Save to localStorage safely when resumes state changes
   const updateResumesState = (newResumes: SavedResume[]) => {
     setResumes(newResumes);
-    localStorage.setItem("codeverse_user_resumes", JSON.stringify(newResumes));
+    try {
+      localStorage.setItem("codeverse_user_resumes", JSON.stringify(newResumes));
+    } catch {
+      // Browser storage quota exceeded — keep metadata without large base64 fileData
+      const stripped = newResumes.map((r) => ({ ...r, fileData: "" }));
+      try {
+        localStorage.setItem("codeverse_user_resumes", JSON.stringify(stripped));
+      } catch {
+        // ignore storage errors
+      }
+      setFormError(
+        "Browser storage limit reached for large PDFs. Metadata was saved without the embedded file — keep PDFs under ~1.5 MB or use cloud storage."
+      );
+    }
   };
 
   const checkList: Item[] = [
