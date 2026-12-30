@@ -1001,7 +1001,7 @@ export const staticInterviewQuestions: InterviewQuestion[] = [
   {
     "_id": "6a454d73804dde39cc65cf89",
     "question": "What is JavaScript?",
-    "answer": "JavaScript is a high-level, dynamic, interpreted, and multi-paradigm programming language. It is the core technology of the World Wide Web, allowing developers to create interactive, dynamic web pages and complex server-side applications (using Node.js).\n\n- **For Freshers**: Think of JavaScript as the 'verbs' or actions of a webpage (HTML is the structure, CSS is the style, JS is the behavior).\n- **For Experienced**: It is a single-threaded, non-blocking, event-driven runtime environment that supports OOP, functional, and imperative programming styles.",
+    "answer": "JavaScript is a programming language used to make websites interactive and functional. It tells a website what to do when a user performs an action, such as clicking a button, filling out a form, or searching for something.\n\n- **For Beginners:** Think of a website like a house. HTML builds the structure of the house, CSS makes it look beautiful, and JavaScript makes things work, like opening doors and switching on lights.\n\n- **Real-Life Example:** When you click the Add to Cart button on an online shopping website, JavaScript handles that action and adds the product to your shopping cart.\n\n- **Interview Answer:** JavaScript is a programming language used to make websites interactive and dynamic. It helps developers handle user actions and add functionality to websites.",
     "difficulty": "easy",
     "category": "JavaScript"
   },
